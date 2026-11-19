@@ -25,8 +25,8 @@
     "semantic_hash": ""
   },
   "admin/index.php": {
-    "mtime": 1791070798.6255777,
-    "ast_hash": "c0b0306fa6fec8ba87fafc7b59f97721",
+    "mtime": 1795096431.211756,
+    "ast_hash": "e465f98328c9986e58316b768d02b660",
     "semantic_hash": ""
   },
   "admin/login.php": {
@@ -165,8 +165,8 @@
     "semantic_hash": ""
   },
   "bot/webhook.php": {
-    "mtime": 1791044025.0147753,
-    "ast_hash": "e921291f13cd942cca645ac96214311b",
+    "mtime": 1794608538.6547718,
+    "ast_hash": "525ea3516baa39aad072a998eaa0313e",
     "semantic_hash": ""
   },
   "composer.json": {
@@ -280,23 +280,18 @@
     "semantic_hash": ""
   },
   "includes/whatsapp.php": {
-    "mtime": 1792635290.625543,
-    "ast_hash": "a0430fa67708fd207b235c0c213a669f",
+    "mtime": 1794612438.9294298,
+    "ast_hash": "0269a613676a49a2ef879a5b537fa472",
     "semantic_hash": ""
   },
   "index.php": {
-    "mtime": 1793311738.720006,
-    "ast_hash": "0ad32a49d5a6e927b0551fbe177d5aaf",
+    "mtime": 1795094088.5785186,
+    "ast_hash": "328876bde94766327b1c2be3d0ed34ae",
     "semantic_hash": ""
   },
   "login.php": {
     "mtime": 1792102912.0702112,
     "ast_hash": "04d834c70b14443409ed69edfc6f6a7f",
-    "semantic_hash": ""
-  },
-  "loginViejo.php": {
-    "mtime": 1786403544.008072,
-    "ast_hash": "649313925b1a7e2626b67eb0d5ec9c4c",
     "semantic_hash": ""
   },
   "logout.php": {
@@ -310,8 +305,8 @@
     "semantic_hash": ""
   },
   "pendiente.php": {
-    "mtime": 1784996036.6524277,
-    "ast_hash": "af5c215a77af56be364023a37e47ceb6",
+    "mtime": 1794526861.5406363,
+    "ast_hash": "4d6c85909022ffc9b2e36062242f2ab8",
     "semantic_hash": ""
   },
   "portal/ficha/agregar_tratamiento.php": {
@@ -427,11 +422,6 @@
   ".claude/agents/web-code-designer.md": {
     "mtime": 1789167154.5936232,
     "ast_hash": "315e1251401108ad547caf4bd177bfd5",
-    "semantic_hash": ""
-  },
-  "README.md": {
-    "mtime": 1789313380.9926763,
-    "ast_hash": "1fa04a01905cb9501ab2483a0d0fbba3",
     "semantic_hash": ""
   },
   "static/img/quienes somos/Rese\u00f1a de TecnoMedic.pdf": {
@@ -1080,13 +1070,13 @@
     "semantic_hash": ""
   },
   "admin/mensajes.php": {
-    "mtime": 1792106279.3021002,
-    "ast_hash": "06e9d5782f3503bc8bdb1a8b664f6b21",
+    "mtime": 1794867375.82466,
+    "ast_hash": "4efc514b152d237761a90ba0e79d846b",
     "semantic_hash": ""
   },
   "api/get_emails.php": {
-    "mtime": 1793319244.9977982,
-    "ast_hash": "8d1bec44843660ee052de9769fe2a233",
+    "mtime": 1794870904.719911,
+    "ast_hash": "ca2cb13b6e0acf478bf1964f383d4087",
     "semantic_hash": ""
   },
   "api/get_wa_chats.php": {
@@ -1105,8 +1095,8 @@
     "semantic_hash": ""
   },
   "api/send_email.php": {
-    "mtime": 1792069884.4514945,
-    "ast_hash": "73212dc8dd88c6c0cc0f78751442ea01",
+    "mtime": 1794864770.0438116,
+    "ast_hash": "b74b860a35b94cd04785dbad487a72b1",
     "semantic_hash": ""
   },
   "api/send_wa_message.php": {
@@ -1315,8 +1305,8 @@
     "semantic_hash": ""
   },
   "portal/js/mensajes-webmail.js": {
-    "mtime": 1793319096.4396276,
-    "ast_hash": "532d8b6aae334328c034db66487356fa",
+    "mtime": 1794870963.451659,
+    "ast_hash": "c9f8e7bc14b7a0a2de5eebada1cb03e1",
     "semantic_hash": ""
   },
   "portal/nutricion/descargar_plan_nutricional_pdf.php": {
@@ -1579,14 +1569,39 @@
     "ast_hash": "736d94df1db14226de8bac3c528bf9d4",
     "semantic_hash": ""
   },
-  "manual_funcionamiento_frontend.txt": {
+  "bot/test_envio.php": {
+    "mtime": 1794612962.1156945,
+    "ast_hash": "43b4cfbbe9aa1adad7953b34ed63c610",
+    "semantic_hash": ""
+  },
+  "private/loginViejo.php": {
+    "mtime": 1786403544.008072,
+    "ast_hash": "649313925b1a7e2626b67eb0d5ec9c4c",
+    "semantic_hash": ""
+  },
+  "private/README.md": {
+    "mtime": 1789313380.9926763,
+    "ast_hash": "1fa04a01905cb9501ab2483a0d0fbba3",
+    "semantic_hash": ""
+  },
+  "private/manual_funcionamiento_frontend.txt": {
     "mtime": 1793313119.391901,
     "ast_hash": "460434dcf5020c6ceb805c5a7a73fa12",
     "semantic_hash": ""
   },
-  "MANUAL.pdf": {
+  "private/MANUAL.pdf": {
     "mtime": 1793312574.114911,
     "ast_hash": "8d0ddb08d287e3f2f010419fd5213ddf",
+    "semantic_hash": ""
+  },
+  "private/Manual de Usuario TecnoMedic.pdf": {
+    "mtime": 1793634373.9011688,
+    "ast_hash": "1741782ac983e16891bca0be6a6f158b",
+    "semantic_hash": ""
+  },
+  "includes/loader.php": {
+    "mtime": 1795096156.2775362,
+    "ast_hash": "2fbabea3bc56ac62c78eecca17319dce",
     "semantic_hash": ""
   }
 }

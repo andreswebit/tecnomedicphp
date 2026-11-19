@@ -461,30 +461,46 @@ function procesar_bot(string $phone, string $msg): void {
     _wa($phone, MENU_BOT);
 }
 // Si lo carga twilio_webhook.php, solo se usan las funciones del bot
+// ═══════════ WEBHOOK META - REEMPLAZA LO DE TWILIO ═══════════
 if (defined('WA_BOT_AS_LIB')) { return; }
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    exit('Bot WhatsApp TecnoMedic v2 (guarda en Hub). Usar POST.');
+// 1. Verificación que hace Meta una sola vez
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    $verify_token = 'TECNOMEDIC_123'; // este lo pones en Meta
+    if (($_GET['hub_mode'] ?? '') === 'subscribe' && ($_GET['hub_verify_token'] ?? '') === $verify_token) {
+        echo $_GET['hub_challenge'];
+    } else {
+        http_response_code(403);
+    }
+    exit;
 }
 
-$phone = trim($_POST['From'] ?? '');
-$msg   = trim($_POST['Body'] ?? '');
+// 2. Meta manda POST con JSON
+$input = json_decode(file_get_contents('php://input'), true);
+$entry = $input['entry'][0]['changes'][0]['value'] ?? null;
 
-if (!$phone || !$msg) {
-    header('Content-Type: text/xml');
-    echo '<Response></Response>'; exit;
-}
+if (!$entry) { http_response_code(200); exit('ok'); }
 
-error_log("WA recibido de $phone: " . substr($msg, 0, 60));
-wa_hub_log("webhook bot v2 recibio mensaje de $phone");
+// Si es un estado (leído, enviado) lo ignoramos
+if (isset($entry['statuses'])) { http_response_code(200); exit('ok'); }
 
-// Guardar en el Centro de comunicaciones (Hub)
-$__cid = wa_hub_guardar_entrante($phone, $msg, trim($_POST['MessageSid'] ?? ''), trim($_POST['ProfileName'] ?? ''));
-if ($__cid === -1) { header('Content-Type: text/xml'); echo '<Response></Response>'; exit; }
+$msg_data = $entry['messages'][0] ?? null;
+if (!$msg_data) { http_response_code(200); exit('ok'); }
+
+$phone = $msg_data['from'] ?? ''; // viene como 543794...
+$msg = $msg_data['text']['body'] ?? '';
+$nombre = $entry['contacts'][0]['profile']['name'] ?? '';
+$message_id = $msg_data['id'] ?? '';
+
+if (!$phone || !$msg) { http_response_code(200); exit('ok'); }
+
+wa_hub_log("webhook META recibio de $phone");
+$__cid = wa_hub_guardar_entrante($phone, $msg, $message_id, $nombre);
+if ($__cid === -1) { http_response_code(200); exit('ok'); }
 if ($__cid > 0) $GLOBALS['WA_CHAT_ID'] = $__cid;
 
 procesar_bot($phone, $msg);
+http_response_code(200);
+echo 'ok';
 
-header('Content-Type: text/xml');
-echo '<Response></Response>';
+exit;

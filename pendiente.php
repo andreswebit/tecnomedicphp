@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/auth.php';
 $portal_titulo = 'Cuenta pendiente · Mi Portal';
-require __DIR__ . '/portal/portal_header.php';
+require __DIR__ . '/includes/portal_header.php';
 ?>
 <div class="portal-card" style="max-width:480px;margin:0 auto;text-align:center;">
     <h2>¡Ya recibimos tu registro!</h2>
@@ -11,4 +11,4 @@ require __DIR__ . '/portal/portal_header.php';
     </div>
     <a href="<?= b('/login.php') ?>" class="portal-btn secundario">Volver a intentar ingresar</a>
 </div>
-<?php require __DIR__ . '/portal/portal_footer.php'; ?>
+<?php require __DIR__ . '/includes/portal_footer.php'; ?>

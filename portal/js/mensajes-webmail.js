@@ -38,6 +38,14 @@
       t.remove();
     }, 2200);
   }
+  function toastEnviando() {
+    var t = document.createElement("div");
+    t.className = "wm-toast wm-toast-loading";
+    t.innerHTML = '<span class="wm-toast-loading-label">Enviando…</span>' +
+      '<span class="wm-toast-progress"><i></i></span>';
+    document.body.appendChild(t);
+    return t;
+  }
   function clean(html) {
     var d = document.createElement("div");
     d.innerHTML = html || "";
@@ -347,12 +355,13 @@
         return (
           '<div class="wm-row' +
           (un ? " unread" : "") +
+          (String(m.destacado) === "1" ? " flagged" : "") +
           (S.cur && S.cur.id == m.id ? " active" : "") +
           '" data-id="' +
           m.id +
           '">' +
           '<div class="wm-av">' +
-          esc((f.charAt(0) || "?").toUpperCase()) +
+          (String(m.destacado) === "1" ? '<span class="wm-flag" title="Marcado">🚩</span>' : esc((f.charAt(0) || "?").toUpperCase())) +
           "</div>" +
           '<div class="wm-from">' +
           esc(f) +
@@ -502,7 +511,8 @@
     $("wmPrevBody").innerHTML = '<span style="color:#94a3b8">Cargando…</span>';
     try {
       var d = await getJSON(
-        API.get + "?action=detail&id=" + encodeURIComponent(id),
+        API.get + "?action=detail&cuenta=" + encodeURIComponent(S.cuenta) +
+          "&id=" + encodeURIComponent(id),
       );
       if (!d.ok) return toast("No se pudo cargar: " + (d.error || ""), true);
       var m = d.email;
@@ -574,7 +584,15 @@
         var li = S.list.find(function (x) {
           return x.id == S.cur.id;
         });
-        if (li) li.leido = flag === "unread" ? 0 : 1;
+        if (li) {
+          if (flag === "flagged" || flag === "unflagged") {
+            li.destacado = flag === "flagged" ? 1 : 0;
+            S.cur.destacado = li.destacado;
+          } else {
+            li.leido = flag === "unread" ? 0 : 1;
+            S.cur.leido = li.leido;
+          }
+        }
         renderList();
       } else toast("No se pudo marcar", true);
     } catch (e) {
@@ -611,10 +629,14 @@
         });
       }
       S.accounts = accounts;
+      // También dejamos la lista disponible para las acciones administrativas
+      // y para cualquier apertura posterior del editor.
+      window.__WM_ACCOUNTS_CACHE = accounts.slice();
 
       // Renderizamos el select del panel lateral
       if (accSel) {
         var cur = accSel.value || S.cuenta || 'contacto';
+        S.cuenta = cur;
         accSel.innerHTML = '';
         accounts.forEach(function (a) {
           var opt = document.createElement('option');
@@ -630,27 +652,75 @@
         }
       }
 
-      // Renderizamos el select de remitente en compose (wmFrom)
+      // Renderizamos el select de remitente en compose (wmFrom).
+      // Guardamos las opciones HTML originales como compatibilidad con las
+      // cuentas históricas contacto y noreply.
       var fromSel = $("wmFrom");
       if (fromSel) {
         var curFrom = fromSel.value || '';
+        var legacyFroms = Array.prototype.map.call(fromSel.options, function (o) {
+          return { value: o.value, text: o.textContent };
+        });
+        var renderedFroms = {};
         fromSel.innerHTML = '';
+
         accounts.forEach(function (a) {
-          var email = a.smtp_from_email || '';
+          var email = String(a.smtp_from_email || '').trim();
           if (!email) return;
           var opt = document.createElement('option');
           opt.value = email;
           opt.textContent = (a.smtp_from_name ? (a.smtp_from_name + ' <' + email + '>') : email);
           fromSel.appendChild(opt);
+          renderedFroms[email.toLowerCase()] = true;
         });
-        // si no hay cuentas con smtp_from_email, mantenemos el HTML original
-        if (!fromSel.options.length) {
-          // no-op
-        } else {
+
+        // Aunque la API todavía no tenga smtp_from_email cargado, mostramos
+        // las cuentas que ya estaban declaradas en el HTML de la vista.
+        legacyFroms.forEach(function (item) {
+          var email = String(item.value || '').trim();
+          if (!email || renderedFroms[email.toLowerCase()]) return;
+          var opt = document.createElement('option');
+          opt.value = email;
+          opt.textContent = item.text || email;
+          fromSel.appendChild(opt);
+          renderedFroms[email.toLowerCase()] = true;
+        });
+
+        // Las cuentas históricas contacto/noreply son alias de las cuentas
+        // actuales contactos/no-reply. Si existe la cuenta actual, quitamos
+        // el alias para no mostrar dos veces el mismo remitente.
+        var canonicalEmails = {};
+        Array.prototype.slice.call(fromSel.options).forEach(function (o) {
+          var value = String(o.value || '').toLowerCase();
+          if (value === 'contactos@tecnomedic.com.ar' || value === 'no-reply@tecnomedic.com.ar') {
+            canonicalEmails[value] = true;
+          }
+        });
+        Array.prototype.slice.call(fromSel.options).forEach(function (o) {
+          var value = String(o.value || '').toLowerCase();
+          if ((value === 'contacto@tecnomedic.com.ar' && canonicalEmails['contactos@tecnomedic.com.ar']) ||
+              (value === 'noreply@tecnomedic.com.ar' && canonicalEmails['no-reply@tecnomedic.com.ar'])) {
+            o.remove();
+          }
+        });
+
+        if (fromSel.options.length) {
           // heurística: si el from actual no está, setear al primero
           var has = Array.prototype.some.call(fromSel.options, function (o) { return o.value === curFrom; });
           if (!has) fromSel.value = fromSel.options[0].value;
         }
+
+        // El remitente y la cuenta IMAP deben quedar sincronizados.
+        // Antes se podía cambiar visualmente el From, pero el backend seguía
+        // usando S.cuenta = contacto para enviar/guardar el mensaje.
+        fromSel.onchange = function () {
+          var selected = accounts.find(function (a) {
+            return String(a.smtp_from_email || '') === String(fromSel.value || '');
+          });
+          if (!selected) return;
+          S.cuenta = String(selected.account_key);
+          if (accSel) accSel.value = S.cuenta;
+        };
       }
     } catch (e) {
       console.error(e);
@@ -679,7 +749,8 @@
     $("wmIcFwd").onclick = $("wmBtnFwd").onclick;
     $("wmBtnDel").onclick = window.eliminarEmailActual;
     $("wmBtnMark").onclick = function () {
-      markCur(String(S.cur && S.cur.leido) === "0" ? "read" : "unread");
+      var marcado = String(S.cur && S.cur.destacado) === "1";
+      markCur(marcado ? "unflagged" : "flagged");
     };
     $("wmBtnMore").onclick = function () {
       // El menú y modales admin se gestionan desde admin/mensajes.php.
@@ -1126,18 +1197,34 @@
     if (!to) return toast("Falta el destinatario", true);
     if (!subj && !confirm("El asunto está vacío. ¿Enviar igual?")) return;
     var b = $("wmCSend");
+    var loadingToast = null;
     b.disabled = true;
+    b.classList.add("wm-send-active");
+    b.querySelector("span").textContent = "Enviando…";
     try {
-      var d = await getJSON(API.send, { method: "POST", body: buildPayload() });
+      // Se muestra antes de iniciar la petición para que el clic tenga
+      // respuesta visual inmediata.
+      loadingToast = toastEnviando();
+      // Dejamos visible el indicador un tiempo mínimo para que también se
+      // perciba cuando el servidor responde demasiado rápido.
+      var startedAt = Date.now();
+      var request = getJSON(API.send, { method: "POST", body: buildPayload() });
+      var d = await request;
+      var remaining = Math.max(0, 700 - (Date.now() - startedAt));
+      if (remaining) await new Promise(function (resolve) { setTimeout(resolve, remaining); });
+      if (loadingToast) loadingToast.remove();
       if (!d.ok)
         return toast("No se pudo enviar: " + (d.error || "desconocido"), true);
       toast(d.warning ? d.warning : "Mensaje enviado ✅", !!d.warning);
       view("Mail");
       if (S.folder === "SENT") window.actualizarEmailsIMAP();
     } catch (e) {
+      if (loadingToast) loadingToast.remove();
       toast("Error al enviar", true);
     } finally {
       b.disabled = false;
+      b.classList.remove("wm-send-active");
+      b.querySelector("span").textContent = "Enviar";
     }
   }
   async function saveDraft() {

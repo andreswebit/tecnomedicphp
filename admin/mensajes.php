@@ -350,7 +350,7 @@ require __DIR__ . '/../includes/portal_header.php';
                     <div class="wm-comp-main">
                         <div class="wm-form">
                             <label>Remitente</label>
-                            <div><select id="wmFrom" style="max-width:320px"><option value="contacto@tecnomedic.com.ar">contacto@tecnomedic.com.ar</option><option value="noreply@tecnomedic.com.ar">noreply@tecnomedic.com.ar</option></select></div>
+                            <div><select id="wmFrom" style="max-width:320px"><option value="contactos@tecnomedic.com.ar">contactos@tecnomedic.com.ar</option><option value="no-reply@tecnomedic.com.ar">no-reply@tecnomedic.com.ar</option><option value="contacto@tecnomedic.com.ar">contacto@tecnomedic.com.ar</option><option value="noreply@tecnomedic.com.ar">noreply@tecnomedic.com.ar</option></select></div>
                             <label>Destinatario</label>
                             <input type="text" id="wmTo" autocomplete="off">
                             <div class="wm-sub"><a data-show="wmCc">Agregar Cc</a><a data-show="wmBcc">Agregar Cco</a><a data-show="wmReplyTo">Agregar respuesta a</a></div>

@@ -17,23 +17,23 @@ $portal_titulo = 'Turnos · Panel Admin';
 $portal_activo = 'turnos';
 require __DIR__ . '/../includes/portal_header.php';
 ?>
- <!-- Topbar -->
-            <div class="topbar" style="align-items:right;gap:2px;">
-                <div style="display:flex;align-items:center;gap:12px;">
-                    <button class="hamburger-btn" onclick="toggleSidebar()">
-                        <span></span><span></span><span></span>
-                    </button>
-                    <div class="page-title">Gestión de <span>Turnos</span></div>
-                    <div class="chip">Camara Hiperbarica</div>
-                </div>
+<!-- Topbar -->
+<div class="topbar" style="align-items:right;gap:2px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+        <button class="hamburger-btn" onclick="toggleSidebar()">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="page-title">Gestión de <span>Turnos</span></div>
+        <div class="chip">Camara Hiperbarica</div>
+    </div>
 
-                <div class="view-toggle">
-                    <button class="toggle-btn active" id="btnTable" onclick="switchView('table')">📋 Lista</button>
-                    <button class="toggle-btn" id="btnCal" onclick="switchView('calendar')">📅 Calendario</button>
-                </div>
-                    <button class="btn-print" onclick="printSheet()">🖨 Imprimir</button>
-                </div>
-            </div>
+    <div class="view-toggle">
+        <button class="toggle-btn active" id="btnTable" onclick="switchView('table')">📋 Lista</button>
+        <button class="toggle-btn" id="btnCal" onclick="switchView('calendar')">📅 Calendario</button>
+    </div>
+    <button class="btn-print" onclick="printSheet()">🖨 Imprimir</button>
+</div>
+</div>
 <!-- Estadísticas -->
 <div class="stats">
     <div class="stat-card blue">
@@ -141,13 +141,13 @@ require __DIR__ . '/../includes/portal_header.php';
 
                                 <!-- Guardar estado -->
                                 <form action="<?= $base ?>/admin/actualizar.php" method="post" style="flex:1;"
-                                    id="form-estado-<?= $t['id'] ?>">
+                                    id="form-estado-<?= $t['id'] ?>" onsubmit="return mostrarNotificando(this)">
                                     <input type="hidden" name="id" value="<?= $t['id'] ?>">
                                     <input type="hidden" name="estado" id="hidden-estado-<?= $t['id'] ?>"
                                         value="<?= htmlspecialchars($t['estado']) ?>">
                                     <button type="submit" class="btn-action btn-save" style="width:100%;"
                                         data-tooltip="Guardar y notificar "
-                                        onclick="document.getElementById('hidden-estado-<?= $t['id'] ?>').value=document.getElementById('estado-<?= $t['id'] ?>').value">
+                                        onclick="mostrarIndicadorNotificando(); document.getElementById('hidden-estado-<?= $t['id'] ?>').value=document.getElementById('estado-<?= $t['id'] ?>').value">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                             fill="currentColor" class="bi bi-floppy2-fill" viewBox="0 0 16 16">
                                             <path d="M12 2h-2v3h2z" />
@@ -193,6 +193,23 @@ require __DIR__ . '/../includes/portal_header.php';
                                             d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1" />
                                         <path
                                             d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1" />
+                                    </svg>
+                                </button>
+
+                                <!-- WhatsApp -->
+                                <button type="button" class="btn-action btn-whatsapp-turn"
+                                    data-tooltip="Preparar WhatsApp" onclick="whatsappTurn(
+                                        '<?= htmlspecialchars($t['nombre'] . ' ' . $t['apellido'], ENT_QUOTES) ?>',
+                                        '<?= htmlspecialchars($t['telefono'], ENT_QUOTES) ?>',
+                                        '<?= htmlspecialchars($t['fecha'], ENT_QUOTES) ?>',
+                                        '<?= htmlspecialchars($t['hora'], ENT_QUOTES) ?>',
+                                        '<?= htmlspecialchars($t['estado'], ENT_QUOTES) ?>',
+                                        '<?= htmlspecialchars($areasNombres[$t['area']] ?? $t['area'] ?? '-', ENT_QUOTES) ?>'
+                                    )">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                        viewBox="0 0 16 16" aria-hidden="true">
+                                        <path
+                                            d="M13.601 2.326A7.85 7.85 0 0 0 8.007.005a7.94 7.94 0 0 0-6.89 11.88L.04 15.95l4.16-1.09a7.93 7.93 0 0 0 3.8.97h.003A7.94 7.94 0 0 0 13.601 2.326ZM8.004 14.53a6.6 6.6 0 0 1-3.37-.92l-.24-.14-2.47.65.66-2.4-.16-.25a6.6 6.6 0 1 1 5.58 3.06Zm3.62-4.94c-.2-.1-1.18-.58-1.36-.65-.18-.07-.31-.1-.44.1-.13.2-.5.65-.61.78-.11.13-.23.15-.43.05-.2-.1-.83-.31-1.58-1-.58-.52-.97-1.17-1.08-1.37-.11-.2-.01-.31.08-.41.09-.09.2-.23.3-.35.1-.12.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.44-1.07-.6-1.47-.16-.39-.32-.34-.44-.35h-.37c-.13 0-.35.05-.53.25-.18.2-.69.67-.69 1.64s.71 1.9.81 2.03c.1.13 1.4 2.14 3.4 3 .48.21.85.34 1.14.43.48.15.92.13 1.26.08.39-.06 1.18-.48 1.35-.94.17-.46.17-.86.12-.94-.05-.08-.18-.13-.38-.23Z" />
                                     </svg>
                                 </button>
 
@@ -351,7 +368,7 @@ require __DIR__ . '/../includes/portal_header.php';
                     </select>
                 </div>
                 <div class="edit-group">
-                    <div class="edit-label">  Teléfono</div>
+                    <div class="edit-label"> Teléfono</div>
                     <div class="edit-input-wrap">
                         <input class="edit-input" type="tel" name="telefono" id="edit-telefono" required>
                     </div>
@@ -505,6 +522,16 @@ require __DIR__ . '/../includes/portal_header.php';
     </div>
 </div>
 
+<!-- Estado de notificación mientras se procesa la petición -->
+<div id="notificando-overlay" role="status" aria-live="polite" aria-hidden="true"
+    style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:rgba(13,27,42,.42);z-index:2147483647;">
+    <div class="notificando-card">
+        <div class="notificando-spinner" aria-hidden="true"></div>
+        <div>Notificando...</div>
+        <div class="notificando-progress"><span></span></div>
+    </div>
+</div>
+
 <!-- Toast guardado -->
 <div id="toast-ok">✅ &nbsp;Guardado exitosamente</div>
 <!-- Toast error -->
@@ -525,14 +552,14 @@ var TURNOS = <?= json_encode(array_map(function($t) {
     ];
 }, $turnos), JSON_UNESCAPED_UNICODE) ?>;
 
- // ── Vista toggle tabla / calendario ──────────────────────────
-    function switchView(v) {
-        document.getElementById('tableView').classList.toggle('active', v === 'table');
-        document.getElementById('calendarView').classList.toggle('active', v === 'calendar');
-        document.getElementById('btnTable').classList.toggle('active', v === 'table');
-        document.getElementById('btnCal').classList.toggle('active', v === 'calendar');
-        if (v === 'calendar') renderCalendar();
-    }
+// ── Vista toggle tabla / calendario ──────────────────────────
+function switchView(v) {
+    document.getElementById('tableView').classList.toggle('active', v === 'table');
+    document.getElementById('calendarView').classList.toggle('active', v === 'calendar');
+    document.getElementById('btnTable').classList.toggle('active', v === 'table');
+    document.getElementById('btnCal').classList.toggle('active', v === 'calendar');
+    if (v === 'calendar') renderCalendar();
+}
 
 
 // ── Búsqueda ──────────────────────────────────────────────────
@@ -812,6 +839,116 @@ function printTurn(nombre, telefono, email, fecha, hora, estado) {
     }, 500);
 }
 
+// ── Preparar comprobante para WhatsApp ──────────────────────────
+function whatsappTurn(nombre, telefono, fecha, hora, estado, especialidad) {
+    var numero = String(telefono || '').replace(/[^0-9]/g, '');
+    if (!numero) {
+        alert('Este turno no tiene un teléfono válido.');
+        return;
+    }
+
+    // wa.me requiere el número en formato internacional, sin + ni espacios.
+    if (numero.indexOf('54') !== 0) {
+        numero = numero.replace(/^0+/, '');
+        numero = '549' + numero;
+    }
+
+    var mensaje = 'Hola ' + nombre + ' 👋\n\n' +
+        '🏥 *TECNOMEDIC*\n' +
+        '📋 Comprobante de turno\n\n' +
+        '📅 Fecha: ' + fecha + '\n' +
+        '🕐 Hora: ' + hora + '\n' +
+        '🩺 Especialidad: ' + especialidad + '\n' +
+        '✅ Estado: ' + estado + '\n\n' +
+        'Te enviamos el comprobante del turno. ¡Te esperamos!';
+
+    // Copiamos el texto como respaldo: se puede pegar en WhatsApp si el
+    // navegador no conserva el texto del enlace wa.me.
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(mensaje).catch(function() {});
+    }
+
+    // Se abre WhatsApp en una pestaña nueva; la imagen se descarga para
+    // adjuntarla manualmente en esa conversación.
+    window.open('https://wa.me/' + numero + '?text=' + encodeURIComponent(mensaje), '_blank', 'noopener');
+    descargarComprobanteTurno(nombre, telefono, fecha, hora, estado, especialidad);
+}
+
+function descargarComprobanteTurno(nombre, telefono, fecha, hora, estado, especialidad) {
+    var canvas = document.createElement('canvas');
+    var ctx = canvas.getContext('2d');
+    var ancho = 900;
+    var alto = 760;
+    canvas.width = ancho;
+    canvas.height = alto;
+
+    // Fondo y tarjeta con el estilo visual del comprobante.
+    ctx.fillStyle = '#eef5e5';
+    ctx.fillRect(0, 0, ancho, alto);
+    ctx.fillStyle = '#ffffff';
+    ctx.roundRect(55, 45, ancho - 110, alto - 90, 22);
+    ctx.fill();
+    ctx.fillStyle = '#98c544';
+    ctx.fillRect(55, 45, ancho - 110, 12);
+
+    var logo = new Image();
+    logo.onload = function() {
+        var logoAlto = 82;
+        var logoAncho = logo.width * logoAlto / logo.height;
+        ctx.drawImage(logo, (ancho - logoAncho) / 2, 82, logoAncho, logoAlto);
+        dibujarDatosComprobante(ctx, canvas, nombre, telefono, fecha, hora, estado, especialidad);
+    };
+    logo.onerror = function() {
+        ctx.fillStyle = '#0d1b2a';
+        ctx.font = '700 34px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('TECNOMEDIC', ancho / 2, 135);
+        dibujarDatosComprobante(ctx, canvas, nombre, telefono, fecha, hora, estado, especialidad);
+    };
+    logo.src = '<?= $base ?>/static/img/tecno-logo.jpeg';
+}
+
+function dibujarDatosComprobante(ctx, canvas, nombre, telefono, fecha, hora, estado, especialidad) {
+    var x = 110;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64748b';
+    ctx.font = '500 18px Arial';
+    ctx.fillText('COMPROBANTE DE TURNO', x, 205);
+    ctx.fillStyle = '#98c544';
+    ctx.fillRect(x, 220, canvas.width - 220, 3);
+
+    var datos = [
+        ['PACIENTE', nombre],
+        ['TELÉFONO', telefono],
+        ['FECHA', fecha],
+        ['HORA', hora],
+        ['ESPECIALIDAD', especialidad],
+        ['ESTADO', estado]
+    ];
+    datos.forEach(function(dato, i) {
+        var columna = i % 2;
+        var fila = Math.floor(i / 2);
+        var px = x + columna * 350;
+        var py = 275 + fila * 88;
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 13px Arial';
+        ctx.fillText(dato[0], px, py);
+        ctx.fillStyle = '#0d1b2a';
+        ctx.font = '500 21px Arial';
+        ctx.fillText(String(dato[1] || '-'), px, py + 30);
+    });
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '16px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('Presentar este comprobante · TECNOMEDIC · (3794) 34-9278', canvas.width / 2, 680);
+
+    var enlace = document.createElement('a');
+    enlace.download = 'comprobante-turno-' + nombre.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png';
+    enlace.href = canvas.toDataURL('image/png');
+    enlace.click();
+}
+
 function printSheet() {
     document.getElementById('tableView').classList.add('active');
     window.print();
@@ -920,6 +1057,200 @@ document.querySelectorAll('.select-estado').forEach(function(sel) {
     });
 });
 
+// ── Notificación de estado ────────────────────────────────────
+// function mostrarNotificando(formulario) {
+//     if (formulario.dataset.enviando === '1') return false;
+
+//     var boton = formulario.querySelector('button[type="submit"]');
+//     var estado = document.getElementById('estado-' + formulario.id.replace('form-estado-', ''));
+//     var oculto = formulario.querySelector('input[name="estado"]');
+//     if (estado && oculto) oculto.value = estado.value;
+
+//     // El botón queda bloqueado hasta que termina la petición y el panel vuelve
+//     // con guardado=1. Esto evita notificaciones duplicadas por doble clic.
+//     formulario.dataset.enviando = '1';
+//     if (boton) {
+//         boton.disabled = true;
+//         boton.setAttribute('aria-busy', 'true');
+//     }
+
+//     // Igual que toastEnviando() del webmail: se inserta antes del fetch para
+//     // que el navegador muestre una respuesta visual inmediata.
+//     var indicador = document.createElement('div');
+//     indicador.className = 'notificando-toast';
+//     indicador.setAttribute('role', 'status');
+//     indicador.setAttribute('aria-live', 'polite');
+//     indicador.innerHTML = '<span class="notificando-label">Notificando...</span>' +
+//         '<span class="notificando-progress"><i></i></span>';
+//     document.body.appendChild(indicador);
+
+//     var inicio = Date.now();
+//     var datos = new FormData(formulario);
+//     var destino = formulario.getAttribute('action');
+
+//     // Dos requestAnimationFrame garantizan que el toast se pinte antes del fetch.
+//     requestAnimationFrame(function() {
+//         requestAnimationFrame(function() {
+//             fetch(destino, {
+//                 method: 'POST',
+//                 body: datos,
+//                 credentials: 'same-origin',
+//                 redirect: 'follow'
+//             }).then(function(respuesta) {
+//                 if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
+//                 var restante = Math.max(0, 700 - (Date.now() - inicio));
+//                 return new Promise(function(resolve) {
+//                     setTimeout(function() {
+//                         resolve(respuesta.url || destino);
+//                     }, restante);
+//                 });
+//             }).then(function(urlFinal) {
+//                 window.location.assign(urlFinal);
+//             }).catch(function(error) {
+//                 console.error('Error al guardar y notificar:', error);
+//                 if (indicador.parentNode) indicador.parentNode.removeChild(indicador);
+//                 formulario.dataset.enviando = '0';
+//                 if (boton) {
+//                     boton.disabled = false;
+//                     boton.removeAttribute('aria-busy');
+//                 }
+//                 var errorToast = document.getElementById('toast-error');
+//                 errorToast.textContent =
+//                     '⚠️ No se pudo guardar ni notificar. Intentá nuevamente.';
+//                 errorToast.style.display = 'block';
+//                 setTimeout(function() {
+//                     errorToast.style.display = 'none';
+//                 }, 4000);
+//             });
+//         });
+//     });
+
+//     return false;
+
+//     // var inicio = Date.now();
+//     // var datos = new FormData(formulario);
+//     // var destino = formulario.getAttribute('action');
+
+//     // // Se usa fetch como en sendCompose(): así el toast puede pintarse mientras
+//     // // el servidor guarda el turno y envía email/WhatsApp.
+//     // fetch(destino, {
+//     //     method: 'POST',
+//     //     body: datos,
+//     //     credentials: 'same-origin',
+//     //     redirect: 'follow'
+//     // }).then(function(respuesta) {
+//     //     if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
+//     //     var restante = Math.max(0, 700 - (Date.now() - inicio));
+//     //     return new Promise(function(resolve) {
+//     //         window.setTimeout(function() {
+//     //             resolve(respuesta.url || destino);
+//     //         }, restante);
+//     //     });
+//     // }).then(function(urlFinal) {
+//     //     // El backend redirige a index.php?guardado=1; navegamos a esa URL para
+//     //     // que se muestre el toast de confirmación en el centro.
+//     //     window.location.assign(urlFinal);
+//     // }).catch(function(error) {
+//     //     console.error('Error al guardar y notificar:', error);
+//     //     if (indicador.parentNode) indicador.parentNode.removeChild(indicador);
+//     //     formulario.dataset.enviando = '0';
+//     //     if (boton) {
+//     //         boton.disabled = false;
+//     //         boton.removeAttribute('aria-busy');
+//     //     }
+//     //     var errorToast = document.getElementById('toast-error');
+//     //     errorToast.textContent = '⚠️ No se pudo guardar ni notificar. Intentá nuevamente.';
+//     //     errorToast.style.display = 'block';
+//     //     window.setTimeout(function() {
+//     //         errorToast.style.display = 'none';
+//     //     }, 4000);
+//     // });
+
+//     // // Es fundamental devolver false: si se devuelve la Promise, el navegador
+//     // // ejecuta además el envío normal del formulario y cancela el flujo visual.
+//     // return false;
+// }
+
+function mostrarIndicadorNotificando() {
+    var indicador = document.getElementById('notificando-overlay');
+    if (!indicador) return;
+    indicador.setAttribute('aria-hidden', 'false');
+    indicador.style.display = 'flex';
+    indicador.classList.add('show');
+    document.body.classList.add('notificando-activo');
+}
+
+function mostrarNotificando(formulario) {
+    if (!formulario || formulario.dataset.enviando === '1') return false;
+    formulario.dataset.enviando = '1';
+
+    var boton = formulario.querySelector('button[type="submit"]');
+    var selector = document.getElementById('estado-' + formulario.id.replace('form-estado-', ''));
+    var oculto = formulario.querySelector('input[name="estado"]');
+    if (selector && oculto) oculto.value = selector.value;
+
+    var datos = new FormData(formulario);
+    var destino = formulario.getAttribute('action');
+    if (boton) {
+        boton.disabled = true;
+        boton.setAttribute('aria-busy', 'true');
+    }
+
+    // El indicador ya se mostró en el click del botón; lo recuperamos para
+    // mantenerlo visible durante el envío.
+    var toast = document.getElementById('notificando-overlay');
+    if (!toast) return false;
+    mostrarIndicadorNotificando();
+
+    // Devolver false cancela el envío tradicional. La operación asíncrona se
+    // ejecuta en una IIFE para conservar el mismo flujo que sendCompose().
+    (async function() {
+        try {
+            // Le damos al navegador una oportunidad real de pintar el toast
+            // antes de que empiece la petición y pueda bloquear la pantalla.
+            await new Promise(function(resolve) {
+                requestAnimationFrame(function() {
+                    requestAnimationFrame(resolve);
+                });
+            });
+
+            var inicio = Date.now();
+            var respuesta = await fetch(destino, {
+                method: 'POST',
+                body: datos,
+                credentials: 'same-origin',
+                redirect: 'follow'
+            });
+            if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
+
+            // Mantenerlo visible al menos dos segundos evita que una respuesta
+            // rápida lo reemplace directamente por "Guardado exitosamente".
+            var restante = Math.max(0, 2000 - (Date.now() - inicio));
+            if (restante) {
+                await new Promise(function(resolve) { setTimeout(resolve, restante); });
+            }
+
+            window.location.assign(respuesta.url || destino);
+        } catch (error) {
+            console.error('Error al guardar y notificar:', error);
+            toast.classList.remove('show');
+            toast.setAttribute('aria-hidden', 'true');
+            toast.style.display = 'none';
+            document.body.classList.remove('notificando-activo');
+            formulario.dataset.enviando = '0';
+            if (boton) {
+                boton.disabled = false;
+                boton.removeAttribute('aria-busy');
+            }
+            var errorToast = document.getElementById('toast-error');
+            errorToast.textContent = '⚠️ No se pudo guardar ni notificar. Intentá nuevamente.';
+            errorToast.style.display = 'block';
+            setTimeout(function() { errorToast.style.display = 'none'; }, 4000);
+        }
+    }());
+
+    return false;
+}
 // ── Refrescar tabla de turnos ────────────────────────────────
 function refrescarTurnos() {
     var btn = document.getElementById('btnRefrescar');

@@ -53,7 +53,7 @@ body.portal {
   min-height: 100vh;
   font-family: "Montserrat", sans-serif;
   background-color: var(--tm-bg);
-  color: var(--tm-navy);
+  color: var(--white);
 }
 
 .portal-nav {

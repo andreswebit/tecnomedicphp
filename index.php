@@ -58,7 +58,7 @@ $tel_href = 'tel:' . $tel_plus;
 </head>
 
 <body>
-
+    <?php include __DIR__ . '/includes/loader.php'; ?>
     <!-- NAVBAR -->
     <nav class="navbar" id="navbar">
         <div class="nb-brand">

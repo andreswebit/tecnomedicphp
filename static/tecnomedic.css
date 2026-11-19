@@ -183,7 +183,8 @@ body {
   display: flexbox;
   border-radius: 10px;
   /* border: var(--g100) solid 2px; */
-  box-shadow: var(--green) 1px 2px 5px;
+  box-shadow: var(--g300) 1px 2px 5px;
+  background-color: var(--g300);
   
 }
 
@@ -1401,7 +1402,7 @@ body.login-box {
 /* ── Sidebar ── */
 .sidebar {
   width: fit-content;
-  background: linear-gradient(50deg, var(--green),rgb(185, 213, 214));
+  background: linear-gradient(120deg, var(--muted),var(--navy-mid));
   border-right: 1px solid var(--border);
   backdrop-filter: blur(12px);
   display: flexbox;
@@ -1439,7 +1440,7 @@ body.login-box {
   margin-top: 10px;
   font-family: 'Poppins' , sans-serif;
   text-shadow:var(--g600) 0 1px 3px ;
-  background-color: var(--green);
+  background-color: var(--g400);
   font-weight: 600;
   border-left-color: var(--navy);
   text-align: center;
@@ -1473,12 +1474,12 @@ body.login-box {
 .nav-item.active {
   color: var(--g50);
   text-shadow:var(--g600) 0 1px 2px ;
-  background: var(--green-dk);
+  background: var(--g400);
   border-left-color: var(--green-glow);
 }
 .nav-item:hover:not(.active) {
   color: var(--g800);
-  background: var(--green, 0.12);
+  background: var(--teal, 0.12);
   text-shadow:var(--g600) 0 1.5px 3px ;
 }
 .tm-thumb {
@@ -2498,6 +2499,17 @@ th.sortable:not(.asc):not(.desc) .sort-icon::after {
   transform: translateY(-1px);
 }
 
+.btn-action.btn-whatsapp-turn {
+  background: #25d366;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.733);
+}
+
+.btn-action.btn-whatsapp-turn:hover {
+  background: #1ebe5d;
+  transform: translateY(-1px);
+}
+
 .btn-action.btn-del {
   background: rgba(255, 60, 0, 0.87);
   color: white;
@@ -2620,12 +2632,131 @@ th.sortable:not(.asc):not(.desc) .sort-icon::after {
 }
 
 
+/* ── Indicador de notificación, igual al envío de correo ─── */
+.notificando-toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 2147483647;
+  min-width: 230px;
+  padding: 16px 22px;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  background: #0d1b2a;
+  color: #fff;
+  text-align: center;
+  font-family: "Montserrat", sans-serif;
+  box-shadow: 0 8px 28px rgba(13, 27, 42, .35);
+}
+
+.notificando-label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.notificando-toast .notificando-progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .28);
+}
+
+.notificando-toast .notificando-progress i {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: #98c544;
+  animation: notificando-progreso 1.1s ease-in-out infinite;
+}
+
+@keyframes notificando-progreso {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(300%); }
+}
+
+/* ── Estado de notificación ─────────────────────────────── */
+#notificando-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 27, 42, 0.42);
+  z-index: 2147483647;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, visibility .2s ease;
+}
+
+#notificando-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  display: flex !important;
+}
+
+body.notificando-activo {
+  overflow: hidden;
+}
+
+.notificando-card {
+  min-width: 240px;
+  padding: 24px 30px;
+  border-radius: 16px;
+  background: #fff;
+  color: #0d1b2a;
+  text-align: center;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 12px 40px rgba(13, 27, 42, .25);
+}
+
+.notificando-spinner {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 12px;
+  border: 4px solid #dcebd0;
+  border-top-color: #98c544;
+  border-radius: 50%;
+  animation: notificando-giro .8s linear infinite;
+}
+
+.notificando-progress {
+  width: 190px;
+  height: 5px;
+  margin: 16px auto 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e5e7eb;
+}
+
+.notificando-progress span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: #98c544;
+  animation: notificando-progreso 1.1s ease-in-out infinite;
+}
+
+@keyframes notificando-giro { to { transform: rotate(360deg); } }
+@keyframes notificando-progreso {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(320%); }
+}
+
 /* ── Toast "Guardado exitosamente" ─────────────────────── */
 
 #toast-ok {
   position: fixed;
-  bottom: 28px;
-  right: 28px;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
   background: linear-gradient(135deg, #059669, #10b981);
   color: #fff;
   padding: 13px 22px;
@@ -2639,7 +2770,7 @@ th.sortable:not(.asc):not(.desc) .sort-icon::after {
   gap: 10px;
   z-index: 9999;
   opacity: 0;
-  transform: translateY(16px);
+  transform: translate(-50%, calc(-50% + 16px));
   transition:
     opacity 0.3s ease,
     transform 0.3s ease;
@@ -2648,7 +2779,7 @@ th.sortable:not(.asc):not(.desc) .sort-icon::after {
 
 #toast-ok.show {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate(-50%, -50%);
 }
 
 /* ════════════════════════════════════════════════════════════

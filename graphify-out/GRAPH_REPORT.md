@@ -1,16 +1,16 @@
-# Graph Report - tecnomedic_php  (2026-10-29)
+# Graph Report - tecnomedic_php  (2026-11-19)
 
 ## Corpus Check
-- 162 files · ~4,435,706 words
+- 164 files · ~4,438,917 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 458 nodes · 702 edges · 128 communities (126 shown, 2 thin omitted)
-- Extraction: 79% EXTRACTED · 21% INFERRED · 0% AMBIGUOUS · INFERRED: 150 edges (avg confidence: 0.8)
+- 460 nodes · 702 edges · 128 communities (126 shown, 2 thin omitted)
+- Extraction: 78% EXTRACTED · 22% INFERRED · 0% AMBIGUOUS · INFERRED: 152 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `683a2bef`
+- Built from commit: `b61e8446`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -36,9 +36,7 @@
 - testimonios.php
 - email_reader.php
 - db_contacto.php
-- get_emails.php
 - tmp_js_check.js
-- send_email.php
 - guardar_plan_nutricional_profesional.php
 - wa_hub_guardar_entrante
 - db_config.php
@@ -77,8 +75,8 @@ Cohesion: 0.08
 Nodes (24): asignaciones_todas(), asignar_paciente_profesional(), desasignar(), obras_sociales_todas(), pacientes_de_profesional(), pacientes_todos_activos(), perfil_paciente(), perfil_paciente_actualizar() (+16 more)
 
 ### Community 1 - "mensajes-webmail.js"
-Cohesion: 0.20
-Nodes (25): addFiles(), bindCompose(), bindToolbar(), buildPayload(), cargarCuentasAdmin(), clean(), clearPreview(), fmtDate() (+17 more)
+Cohesion: 0.19
+Nodes (26): addFiles(), bindCompose(), bindToolbar(), buildPayload(), cargarCuentasAdmin(), clean(), clearPreview(), fmtDate() (+18 more)
 
 ### Community 2 - "db.php"
 Cohesion: 0.09
@@ -125,8 +123,8 @@ Cohesion: 0.32
 Nodes (3): agregar(), guardar(), pintar()
 
 ### Community 57 - "mail_accounts.php"
-Cohesion: 0.33
-Nodes (3): account_table_exists(), get_account_by_key(), mysqli
+Cohesion: 0.15
+Nodes (8): _emails_list(), is_active_mail_account(), mysqli, account_table_exists(), get_account_by_key(), mysqli, is_active_mail_account(), mysqli
 
 ### Community 59 - "db_novedades.php"
 Cohesion: 0.10
@@ -152,17 +150,9 @@ Nodes (21): account_table_exists(), decode_imap_body(), get_mail_account_config(
 Cohesion: 0.50
 Nodes (3): contacto_crear(), contacto_marcar_atendido(), contactos_listar()
 
-### Community 86 - "get_emails.php"
-Cohesion: 0.67
-Nodes (3): _emails_list(), is_active_mail_account(), mysqli
-
 ### Community 88 - "tmp_js_check.js"
 Cohesion: 0.47
 Nodes (3): escapeHtml(), refrescarEmailsLista(), renderEmailsList()
-
-### Community 92 - "send_email.php"
-Cohesion: 0.60
-Nodes (3): account_table_exists(), is_active_mail_account(), mysqli
 
 ### Community 102 - "guardar_plan_nutricional_profesional.php"
 Cohesion: 0.60
@@ -181,7 +171,7 @@ Nodes (3): wa_hub_guardar_entrante(), wa_hub_log(), wa_hub_tablas()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `db()` connect `db` to `db_portal.php`, `db_testimonios.php`, `db.php`, `auth.php`, `email.php`, `wa_hub_guardar_entrante`, `db_config.php`, `db_presupuestos.php`, `email_reader.php`, `db_contacto.php`, `persona_upsert`, `db_novedades.php`, `db_recursos.php`, `db_nutricion.php`?**
-  _High betweenness centrality (0.251) - this node is a cross-community bridge._
+  _High betweenness centrality (0.248) - this node is a cross-community bridge._
 - **Why does `enviar_email()` connect `email.php` to `db`, `email_reader.php`?**
   _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Why does `get_mail_account_config()` connect `email_reader.php` to `db`?**

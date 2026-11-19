@@ -10,6 +10,22 @@ ini_set('display_errors', '0');
 error_reporting(E_ALL & ~E_NOTICE & ~E_WARNING & ~E_DEPRECATED);
 register_shutdown_function(function () {
     if (function_exists('imap_errors')) { @imap_errors(); @imap_alerts(); }
+
+    $error = error_get_last();
+    if (!$error || !in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+        return;
+    }
+
+    // Los errores fatales también deben salir como JSON: el webmail no puede
+    // interpretar la página HTML de error del hosting como respuesta de la API.
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: application/json; charset=utf-8');
+    }
+    echo json_encode([
+        'ok' => false,
+        'error' => 'Error fatal en get_emails.php: ' . $error['message'],
+    ], JSON_UNESCAPED_UNICODE);
 });
 
 header('Content-Type: application/json; charset=utf-8');
@@ -109,13 +125,14 @@ try {
     if ($action === 'mark') {
         $id = (int)($_POST['id'] ?? $_GET['id'] ?? 0);
         $flag = trim($_POST['flag'] ?? $_GET['flag'] ?? '');
-        if ($id <= 0 || !in_array($flag, ['read', 'unread'], true)) {
+        if ($id <= 0 || !in_array($flag, ['read', 'unread', 'flagged', 'unflagged'], true)) {
             http_response_code(400);
             echo json_encode(['ok' => false, 'error' => 'Parametros invalidos']);
             exit;
         }
-        $v = $flag === 'read' ? 1 : 0;
-        $st = $db->prepare("UPDATE tm_emails SET leido = ? WHERE id = ? AND cuenta = ?");
+        $v = in_array($flag, ['read', 'flagged'], true) ? 1 : 0;
+        $column = in_array($flag, ['read', 'unread'], true) ? 'leido' : 'destacado';
+        $st = $db->prepare("UPDATE tm_emails SET $column = ? WHERE id = ? AND cuenta = ?");
         $st->bind_param('iis', $v, $id, $cuenta);
         $st->execute();
         $st->close();
