@@ -20,18 +20,13 @@ $en_oferta = !empty($p['precio_anterior']);
         </a>
         <div class="mt-3 flex items-end justify-between gap-2">
             <div class="flex flex-col">
-                <?php if ($en_oferta): ?>
-                <span class="text-xs text-gray-400 line-through"><?= tienda_precio($p['precio_anterior']) ?></span>
-                <?php endif; ?>
                 <span class="text-lg font-bold text-gray-900"><?= tienda_precio($p['precio']) ?></span>
             </div>
             <span class="text-xs text-gray-500"><?= (int)$p['stock'] ?> disp.</span>
         </div>
-        <button type="button" <?= tienda_attrs_carrito($p) ?>
-            class="mt-4 w-full h-10 rounded-md text-sm font-semibold whitespace-nowrap flex items-center justify-center gap-2 transition-colors text-white hover:bg-[#43A047] cursor-pointer"
-            style="background-color: rgb(76, 175, 80);">
-            <i class="ri-shopping-cart-2-line text-base"></i>
-            Agregar
-        </button>
+        <a href="<?= tienda_url_consulta() ?>" class="mt-4 w-full h-10 rounded-md text-sm font-semibold whitespace-nowrap flex items-center justify-center gap-2 transition-colors text-white hover:bg-[#43A047]" style="background-color: rgb(76, 175, 80);">
+            <i class="ri-chat-1-line text-base"></i>
+            Consultar
+        </a>
     </div>
 </div>

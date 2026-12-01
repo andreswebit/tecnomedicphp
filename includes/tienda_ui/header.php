@@ -1,6 +1,6 @@
 <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white shadow-sm">
     <div class="flex items-center justify-between px-4 md:px-10 h-16 md:h-20">
-        <a href="<?= b('/tienda/ortopedia.php') ?>/"><img class="nb-logo" src="<?= b('/static/img/tecno-logoSF.png') ?>" alt="TECNOMEDIC" /></a>
+        <a href="<?= b('/index.php') ?>/"><img class="nb-logo" src="<?= b('/static/img/tecno-logoSF.png') ?>" alt="TECNOMEDIC" /></a>
         <!-- <a class="flex items-center gap-2" href="<?= b('/tienda/ortopedia.php') ?>">
             <span class="text-xl md:text-2xl font-bold tracking-tight whitespace-nowrap text-gray-800"><?= tienda_e($TIENDA['marca_1']) ?><span style="color: rgb(76, 175, 80);"><?= tienda_e($TIENDA['marca_2']) ?></span></span>
             <span class="hidden sm:inline text-xs font-semibold uppercase tracking-widest px-2 py-1 rounded-full bg-[#E8F5E9] text-[#2E7D32]"><?= tienda_e($TIENDA['etiqueta']) ?></span>

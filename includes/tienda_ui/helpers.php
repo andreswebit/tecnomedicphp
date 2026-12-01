@@ -30,10 +30,10 @@ function tienda_minusculas(string $s): string
     return function_exists('mb_strtolower') ? mb_strtolower($s, 'UTF-8') : strtolower($s);
 }
 
-/** $6.50 */
+/** Texto mostrado para el precio: se consulta individualmente. */
 function tienda_precio($n): string
 {
-    return '$' . number_format((float)$n, 2, '.', ',');
+    return 'Consultar';
 }
 
 /** URL de una imagen de producto (archivo dentro de static/img/tienda/). */
@@ -47,6 +47,13 @@ function tienda_url_producto($id): string
 {
     global $TIENDA;
     return b(sprintf($TIENDA['url_producto'], (int)$id));
+}
+
+/** URL del formulario de contacto para consultar por un producto. */
+function tienda_url_consulta(): string
+{
+    global $TIENDA;
+    return b($TIENDA['url_checkout']);
 }
 
 /** Porcentaje de descuento (0 si no esta en oferta). */

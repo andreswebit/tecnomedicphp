@@ -18,16 +18,7 @@ $destacados_home = array_values(array_filter(
             <a href="<?= tienda_url_producto($p['id']) ?>" class="tn-card-name">
                 <?= tienda_e($p['nombre']) ?>
             </a>
-            <?php if (!empty($p['precio_anterior'])): ?>
-                <div class="tn-card-price">
-                    <small style="display:block;color:#8aada9;text-decoration:line-through;font-size:12px;font-weight:500;">
-                        <?= tienda_precio($p['precio_anterior']) ?>
-                    </small>
-                    <?= tienda_precio($p['precio']) ?>
-                </div>
-            <?php else: ?>
-                <div class="tn-card-price"><?= tienda_precio($p['precio']) ?></div>
-            <?php endif; ?>
+            <div class="tn-card-price">Consultar</div>
             <div class="tn-card-footer">
                 <span style="font-size:12px;color:#8aada9;">Ver producto</span>
                 <a href="<?= tienda_url_producto($p['id']) ?>" class="tn-add-btn" aria-label="Ver <?= tienda_e($p['nombre']) ?>">

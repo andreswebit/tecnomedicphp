@@ -6,25 +6,19 @@
                 title="<?= tienda_e($p['nombre']) ?> en oferta - ortopedia TecnoMedic"
                 class="w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-105">
         </div>
-        <span class="absolute top-3 left-3 text-[11px] font-bold text-white px-2.5 py-1 rounded-full" style="background-color: rgb(229, 57, 53);">-<?= tienda_descuento($p) ?>%</span>
+        <span class="absolute top-3 left-3 text-[11px] font-bold text-white px-2.5 py-1 rounded-full" style="background-color: rgb(76, 175, 80);">Consultar</span>
     </a>
     <div class="p-4 flex flex-col flex-1">
         <span class="text-[11px] font-semibold uppercase tracking-wider text-[#2E7D32]"><?= tienda_e($p['categoria']) ?></span>
         <a href="<?= tienda_url_producto($p['id']) ?>">
             <h3 class="mt-1 text-sm font-bold text-gray-800 leading-snug line-clamp-2 hover:text-[#4CAF50] transition-colors"><?= tienda_e($p['nombre']) ?></h3>
         </a>
-        <div class="mt-3 flex items-end justify-between gap-2">
-            <div class="flex flex-col">
-                <span class="text-xs text-gray-400 line-through"><?= tienda_precio($p['precio_anterior']) ?></span>
-                <span class="text-lg font-bold text-gray-900"><?= tienda_precio($p['precio']) ?></span>
-            </div>
-            <span class="text-[11px] font-semibold text-[#E53935] bg-[#FFEBEE] px-2 py-1 rounded-full whitespace-nowrap">Ahorras <?= tienda_precio(tienda_ahorro($p)) ?></span>
+        <div class="mt-3">
+            <span class="text-lg font-bold text-gray-900">Consultar</span>
         </div>
-        <button type="button" <?= tienda_attrs_carrito($p) ?>
-            class="mt-4 w-full h-10 rounded-md text-sm font-semibold whitespace-nowrap flex items-center justify-center gap-2 transition-colors text-white hover:bg-[#43A047] cursor-pointer"
-            style="background-color: rgb(76, 175, 80);">
-            <i class="ri-shopping-cart-2-line text-base"></i>
-            Aprovechar oferta
-        </button>
+        <a href="<?= tienda_url_consulta() ?>" class="mt-4 w-full h-10 rounded-md text-sm font-semibold whitespace-nowrap flex items-center justify-center gap-2 transition-colors text-white hover:bg-[#43A047]" style="background-color: rgb(76, 175, 80);">
+            <i class="ri-chat-1-line text-base"></i>
+            Consultar
+        </a>
     </div>
 </div>

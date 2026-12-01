@@ -1521,7 +1521,7 @@ body.login-box {
 .main {
   margin-left: 230px;
   flex: 1;
-  padding: 36px 40px;
+  padding: 36px 15px;
 }
 
 .topbar {
@@ -2599,7 +2599,7 @@ th.sortable:not(.asc):not(.desc) .sort-icon::after {
    para que “Acciones” no se corte en 1300x700. */
 @media (max-width: 1320px) {
   .main {
-    padding: 28px 24px;
+    padding: 10px 4px;
   }
   .actions-col {
     min-width: 150px;
@@ -3688,9 +3688,9 @@ body.notificando-activo {
 @media (max-width: 1400px) {
   /* Reducir espacios en celdas para pantallas de 14" */
   thead th, tbody td {
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-    font-size: 12.5px !important;
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+    font-size: 11.5px !important;
   }
 
   /* Acortar el ancho máximo de la columna de texto del testimonio */

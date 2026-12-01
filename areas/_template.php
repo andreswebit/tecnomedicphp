@@ -16,13 +16,14 @@ $whatsapp = 'https://wa.me/5493794775341';
 $acciones_map = [
     'turno'         => ['href' => $base . '/turnos.php', 'label' => 'Reservar turno', 'icon' => 'fa-regular fa-calendar-check', 'class' => 'btn-green'],
     'productos'     => ['href' => $base . '/tienda/', 'label' => 'Ver productos', 'icon' => 'fa-solid fa-cart-shopping', 'class' => 'btn-dark'],
-    'presupuesto'   => ['href' => $whatsapp . '?text=' . rawurlencode("Hola! Quiero solicitar un presupuesto de {$a['nombre']}"), 'label' => 'Solicitar presupuesto', 'icon' => 'fa-regular fa-file-lines', 'class' => 'btn-outline'],
-    'contacto'      => ['href' => $whatsapp . '?text=' . rawurlencode("Hola! Quiero consultar sobre {$a['nombre']}"), 'label' => 'Contactar', 'icon' => 'fa-brands fa-whatsapp', 'class' => 'btn-outline'],
-    'whatsapp'      => ['href' => $whatsapp . '?text=' . rawurlencode("Hola! Quiero consultar sobre {$a['nombre']}"), 'label' => 'WhatsApp', 'icon' => 'fa-brands fa-whatsapp', 'class' => 'btn-outline'],
+    'presupuesto'   => ['href' => $whatsapp . '?text=' . rawurlencode("Hola! Quiero solicitar un presupuesto de {$a['nombre']}"), 'label' => 'Solicitar presupuesto', 'icon' => 'fa-regular fa-file-lines', 'class' => 'btn-green'],
+    'contacto'      => ['href' => $whatsapp . '?text=' . rawurlencode("Hola! Quiero consultar sobre {$a['nombre']}"), 'label' => 'Contactar', 'icon' => 'fa-brands fa-whatsapp', 'class' => 'btn-green'],
+    'whatsapp'      => ['href' => $whatsapp . '?text=' . rawurlencode("Hola! Quiero consultar sobre {$a['nombre']}"), 'label' => 'WhatsApp', 'icon' => 'fa-brands fa-whatsapp', 'class' => 'btn-green'],
     'consultar'     => ['href' => $whatsapp . '?text=' . rawurlencode("Hola! Quiero consultar sobre {$a['nombre']}"), 'label' => 'Consultar', 'icon' => 'fa-brands fa-whatsapp', 'class' => 'btn-dark'],
-    'indicaciones'  => ['href' => '#hacemos', 'label' => 'Conocer indicaciones', 'icon' => 'fa-regular fa-circle-question', 'class' => 'btn-outline'],
-    'miportal'      => ['href' => 'https://nutreando.tecnomedic.com.ar', 'label' => 'Mi Portal', 'icon' => 'fa-regular fa-user', 'class' => 'btn-dark'],
+    'indicaciones'  => ['href' => '#hacemos', 'label' => 'Conocer indicaciones', 'icon' => 'fa-regular fa-circle-question', 'class' => 'btn-dark'],
+    'miportal'      => ['href' => 'https://tecnomedic.com.ar', 'label' => 'Mi Portal', 'icon' => 'fa-regular fa-user', 'class' => 'btn-dark'],
     'suplementacion'=> ['href' => $base . '/tienda/categoria.php?slug=nutricion', 'label' => 'Ver suplementación', 'icon' => 'fa-solid fa-cart-shopping', 'class' => 'btn-outline'],
+    'Volver'      => ['href' => $base . '#areas', 'label' => 'Volver', 'icon' => 'fa-solid fa-rotate-left', 'class' => 'btn-dark'],
 ];
 ?>
 <!DOCTYPE html>
@@ -53,7 +54,7 @@ $acciones_map = [
             <a href="<?= HOME_URL ?>/#contacto">Contacto</a>
         </div>
         <div style="display:flex;align-items:center;gap:12px;">
-            <a href="https://nutreando.tecnomedic.com.ar" class="btn btn-outline" style="border-radius:10px;padding:11px 20px;">
+            <a href="https://tecnomedic.com.ar" class="btn btn-outline" style="border-radius:10px;padding:11px 20px;">
                 <i class="fa-regular fa-user"></i> Mi Portal
             </a>
             <a href="<?= $base ?>/turnos.php" class="btn btn-dark" style="border-radius:10px;padding:11px 20px;">
@@ -70,7 +71,7 @@ $acciones_map = [
         <a href="<?= $base ?>/tienda/" onclick="closeMobile()">Tienda</a>
         <a href="<?= HOME_URL ?>/#equipo" onclick="closeMobile()">Nosotros</a>
         <a href="<?= HOME_URL ?>/#contacto" onclick="closeMobile()">Contacto</a>
-        <a href="https://nutreando.tecnomedic.com.ar" class="btn btn-green" style="font-size:17px;margin-top:8px;">
+        <a href="https://tecnomedic.com.ar" class="btn btn-green" style="font-size:17px;margin-top:8px;">
             <i class="fa-regular fa-user"></i> Mi Portal
         </a>
         <a href="<?= $base ?>/turnos.php" class="btn btn-green" style="font-size:17px;margin-top:8px;">
@@ -160,6 +161,7 @@ $acciones_map = [
                         <a href="<?= $base ?>/areas/nutricion.php">Nutrición</a>
                         <a href="<?= $base ?>/areas/ortopedia-rehabilitacion.php">Ortopedia y Rehabilitación</a>
                         <a href="<?= $base ?>/areas/equipamiento-medico.php">Equipamiento Médico</a>
+                        <a href="<?= $base ?>/areas/alquiler-equipamiento.php">Alquiler de Equipamiento</a>
                     </div>
                 </div>
                 <div>

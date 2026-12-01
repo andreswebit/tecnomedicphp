@@ -24,7 +24,7 @@ function get_area(string $slug): ?array {
                 'Pilas y cargadores.',
                 'Protectores auditivos.',
             ],
-            'acciones'    => ['turno', 'productos', 'contacto'],
+            'acciones'    => ['turno', 'productos', 'contacto', 'Volver'],
         ],
 
         'medicina-hiperbarica' => [
@@ -42,7 +42,7 @@ function get_area(string $slug): ?array {
                 'Información para pacientes y profesionales.',
             ],
             'nota'        => 'No se presenta como una tienda de productos, porque el valor principal es la prestación.',
-            'acciones'    => ['turno', 'consultar', 'indicaciones'],
+            'acciones'    => ['turno', 'consultar', 'indicaciones', 'Volver'],
         ],
 
         'nutricion' => [
@@ -59,7 +59,7 @@ function get_area(string $slug): ?array {
                 'Recursos educativos.',
                 'Programas de seguimiento.',
             ],
-            'acciones'    => ['turno', 'miportal', 'suplementacion'],
+            'acciones'    => ['turno', 'miportal', 'suplementacion', 'Volver'],
         ],
 
         'ortopedia-rehabilitacion' => [
@@ -69,8 +69,8 @@ function get_area(string $slug): ?array {
             'hacemos'     => [
                 'Asesoramiento profesional.',
                 'Adaptación de productos.',
-                'Venta.',
-                'Alquiler de equipamiento para rehabilitación.',
+                'Ventas personalizadas.',
+                
             ],
             'ofrecemos'   => [
                 'Soportes articulares.',
@@ -79,13 +79,13 @@ function get_area(string $slug): ?array {
                 'Descanso terapéutico.',
                 'Compresión terapéutica.',
             ],
-            'acciones'    => ['productos', 'presupuesto', 'whatsapp'],
+            'acciones'    => ['productos', 'presupuesto', 'whatsapp', 'Volver'],
         ],
 
         'equipamiento-medico' => [
             'nombre'      => 'Equipamiento Médico y Quirúrgico',
             'icono'       => 'fa-kit-medical',
-            'descripcion' => 'Ofrecemos equipamiento médico, quirúrgico y respiratorio destinado al ámbito profesional, institucional y domiciliario, complementado con asesoramiento técnico, modalidades de venta y alquiler y soluciones adaptadas a cada proyecto.',
+            'descripcion' => 'Ofrecemos equipamiento médico, quirúrgico y respiratorio destinado al ámbito profesional, institucional y domiciliario, complementado con asesoramiento técnico, modalidades de venta  y soluciones adaptadas a cada proyecto.',
             'hacemos'     => [
                 'Asesoramiento técnico.',
                 'Venta.',
@@ -100,7 +100,24 @@ function get_area(string $slug): ?array {
                 'Implantes e insumos quirúrgicos.',
                 'Equipamiento hospitalario y de consultorio.',
             ],
-            'acciones'    => ['productos', 'presupuesto', 'contacto'],
+            'acciones'    => ['productos', 'presupuesto', 'contacto', 'Volver'],
+        ],
+        'alquiler-equipamiento' => [
+            'nombre'      => 'Alquiler de Equipamiento',
+            'icono'       => 'fa-truck-loading',
+            'descripcion' => 'Ofrecemos alquiler de equipamiento médico,  y respiratorio destinado al ámbito domiciliario, complementado con asesoramiento técnico, modalidades de alquiler y soluciones personalizadas.',
+            'hacemos'     => [
+                'Asesoramiento técnico.',
+                'Alquiler de equipamiento médico.',
+                'Instalación y capacitación.',
+                'Oxigenoterapia domiciliaria.',
+            ],
+            'ofrecemos'   => [
+                'Equipamiento médico.',
+                'Equipamiento respiratorio.',
+                'Equipamiento hospitalario.',
+            ],
+            'acciones'    => ['productos', 'presupuesto', 'contacto', 'Volver'],
         ],
 
     ];

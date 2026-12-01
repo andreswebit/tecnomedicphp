@@ -45,6 +45,12 @@ require __DIR__ . '/../includes/portal_header.php';
         <div class="tablero-desc"></div>
     </a>
 
+    <a class="tablero-tile" href="<?= b('/admin/contactos.php') ?>">
+        <div class="tablero-icon"><img class="icon-image" src="<?= $base ?>/static/img/icons/personas2.ico" alt="" /></div>
+        <div class="tablero-title" data-tooltip="Personas de turnos, formularios, emails y WhatsApp">Contactos</div>
+        <div class="tablero-desc"></div>
+    </a>
+
     <a class="tablero-tile" href="<?= b('/admin/consultar_dni.php') ?>">
         <div class="tablero-icon"><img class="icon-image" src="<?= $base ?>/static/img/icons/lupa.ico" alt="" /></div>
         <div class="tablero-title" data-tooltip="Ver si una persona ya está en el sistema">Consultar DNI</div>

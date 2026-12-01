@@ -22,14 +22,14 @@
         <div class="mt-auto pt-5 flex items-end justify-between gap-3">
             <div class="flex flex-col">
                 <span class="text-xs text-gray-500">Precio</span>
-                <span class="text-2xl font-bold text-gray-900"><?= tienda_precio($p['precio']) ?></span>
+                <span class="text-2xl font-bold text-gray-900">Consultar</span>
             </div>
-            <button type="button" <?= tienda_attrs_carrito($p) ?>
-                class="h-11 px-5 rounded-md text-sm font-semibold whitespace-nowrap flex items-center justify-center gap-2 transition-colors text-white hover:bg-[#43A047] cursor-pointer"
+            <a href="<?= tienda_url_consulta() ?>"
+                class="h-11 px-5 rounded-md text-sm font-semibold whitespace-nowrap flex items-center justify-center gap-2 transition-colors text-white hover:bg-[#43A047]"
                 style="background-color: rgb(76, 175, 80);">
-                <i class="ri-shopping-cart-2-line text-base"></i>
-                Agregar
-            </button>
+                <i class="ri-chat-1-line text-base"></i>
+                Consultar
+            </a>
         </div>
     </div>
 </div>

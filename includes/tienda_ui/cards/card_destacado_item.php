@@ -13,12 +13,12 @@
             <h3 class="text-sm font-bold text-gray-800 leading-snug line-clamp-2 hover:text-[#4CAF50] transition-colors"><?= tienda_e($p['nombre']) ?></h3>
         </a>
         <div class="mt-auto pt-3 flex items-center justify-between gap-2">
-            <span class="text-base font-bold text-gray-900"><?= tienda_precio($p['precio']) ?></span>
-            <button type="button" <?= tienda_attrs_carrito($p) ?> aria-label="Agregar <?= tienda_e($p['nombre']) ?> al carrito"
-                class="w-9 h-9 rounded-md flex items-center justify-center transition-colors text-white hover:bg-[#43A047] cursor-pointer"
+            <span class="text-base font-bold text-gray-900">Consultar</span>
+            <a href="<?= tienda_url_consulta() ?>" aria-label="Consultar por <?= tienda_e($p['nombre']) ?>"
+                class="w-9 h-9 rounded-md flex items-center justify-center transition-colors text-white hover:bg-[#43A047]"
                 style="background-color: rgb(76, 175, 80);">
-                <i class="ri-add-line text-lg"></i>
-            </button>
+                <i class="ri-chat-1-line text-lg"></i>
+            </a>
         </div>
     </div>
 </div>

@@ -1,16 +1,17 @@
 <?php
 // includes/loader.php
 // Pantalla de carga TecnoMedic. Se incluye justo despues de <body>.
+// Sin librerias externas: el logo se parte en 15 piezas (5 x 3) con CSS.
 // Usa $base si existe (BASE_URL del sitio).
 $tm_base = isset($base) ? $base : (defined('BASE_URL') ? BASE_URL : '');
-$tm_logo = $tm_base . '/static/img/tecno-logoSF.png';
+$tm_logo = $tm_base . '/static/img/logos/' . str_replace(' ', '%20', 'Logotipo - foto perfil - sin fondo.png');
 $tm_bg   = $tm_base . '/static/img/loader-bg.jpg';
 ?>
 <style>
 #tmLoader {
     --ld-navy: #0b2545;
-    --ld-teal: #13a89e;
-    --ld-green: #7ac943;
+    --ld-teal: #0e7a66;
+    --ld-green: #68a62f;
     position: fixed;
     inset: 0;
     z-index: 99999;
@@ -18,7 +19,7 @@ $tm_bg   = $tm_base . '/static/img/loader-bg.jpg';
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 34px;
+    gap: 40px;
     background: var(--ld-navy) url('<?= htmlspecialchars($tm_bg) ?>') center / cover no-repeat;
     overflow: hidden;
     transition: opacity .6s ease, visibility .6s ease;
@@ -78,125 +79,118 @@ html.tm-lock {
     100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
 }
 
-/* Escenario: palabras que se unen y forman el logo */
+/* Escenario */
 #tmLoader .tm-stage {
     position: relative;
-    width: 170px;
-    height: 170px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
-/* Palabras */
-#tmLoader .tm-words {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    display: flex;
-    white-space: nowrap;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 800;
-    font-size: clamp(80px, 7vw, 40px);
-    letter-spacing: .06em;
-    line-height: 1;
-    transform: translate(-50%, -50%);
-    z-index: 3;
-}
-#tmLoader .tm-words-inner {
-    display: flex;
-    animation: tmWordsOut .55s ease-in 2s forwards;
-}
-#tmLoader .tm-w {
-    display: inline-block;
-    opacity: 0;
-}
-#tmLoader .tm-w-tecno {
-    color: #fff;
-    animation: tmFlyTop 1.4s cubic-bezier(.22, 1, .36, 1) .2s forwards;
-}
-#tmLoader .tm-w-medic {
-    color: var(--ld-teal);
-    animation: tmFlyBottom 1.4s cubic-bezier(.22, 1, .36, 1) .2s forwards;
-}
-
-/* Posicion de salida: cambia los valores del 0% */
-@keyframes tmFlyTop {
-    0%   { transform: translate(-60vw, -55vh) rotate(-14deg); opacity: 0; }
-    40%  { opacity: 1; }
-    100% { transform: translate(0, 0) rotate(0); opacity: 1; }
-}
-@keyframes tmFlyBottom {
-    0%   { transform: translate(-60vw, 55vh) rotate(14deg); opacity: 0; }
-    40%  { opacity: 1; }
-    100% { transform: translate(0, 0) rotate(0); opacity: 1; }
-}
-@keyframes tmWordsOut {
-    0%   { transform: scale(1); opacity: 1; filter: blur(0); }
-    100% { transform: scale(.4); opacity: 0; filter: blur(5px); }
-}
-
-/* Anillos de presion */
-#tmLoader .tm-ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 2px solid var(--ld-teal);
-    opacity: 0;
-    animation: tmRing 2.6s ease-out 2.3s infinite;
-}
-#tmLoader .tm-ring:nth-child(2) { animation-delay: 3.15s; border-color: var(--ld-green); }
-#tmLoader .tm-ring:nth-child(3) { animation-delay: 4s; }
-
-@keyframes tmRing {
-    0%   { transform: scale(.7); opacity: .9; }
-    100% { transform: scale(1.9); opacity: 0; }
-}
-
-#tmLoader .tm-orbit {
-    position: absolute;
-    inset: -8px;
-    border-radius: 50%;
-    border: 3px solid transparent;
-    border-top-color: var(--ld-green);
-    border-right-color: var(--ld-teal);
-    opacity: 0;
-    animation: tmFade .5s ease 2.3s forwards, tmSpin 1.4s linear infinite;
-}
-@keyframes tmSpin {
-    to { transform: rotate(360deg); }
-}
-@keyframes tmFade {
-    to { opacity: 1; }
-}
-
-/* Logo (aparece cuando las palabras se unen) */
-#tmLoader .tm-logo-wrap {
+/* Tarjeta donde se arma el logo. El tamano lo define el script. */
+#tmLoader .tm-card {
     position: relative;
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
+    width: 320px;
+    height: 160px;
+    border-radius: 0;
+    transition: border-radius .4s ease, box-shadow .6s ease;
+}
+#tmLoader.tm-assembled .tm-card {
     background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 0 6px rgba(255, 255, 255, .08), 0 18px 40px rgba(0, 0, 0, .35);
-    animation:
-        tmLogoIn .75s cubic-bezier(.34, 1.56, .64, 1) 2.15s both,
-        tmBreath 2.2s ease-in-out 2.9s infinite;
-}
-#tmLoader .tm-logo-wrap img {
-    width: 78%;
-    height: auto;
-    display: block;
-}
-@keyframes tmLogoIn {
-    0%   { transform: scale(.2); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, .08), 0 18px 40px rgba(0, 0, 0, .4);
+    animation: tmBreath 2.4s ease-in-out infinite;
 }
 @keyframes tmBreath {
     0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.08); }
+    50%      { transform: scale(1.04); }
+}
+
+/* Las 15 piezas del logo */
+#tmLoader .tm-piece {
+    position: absolute;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    will-change: transform, opacity;
+    animation: tmPieceIn var(--fly, 1.5s) cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both;
+}
+
+/* Cada pieza sale desde afuera (--sx, --sy) y converge al centro */
+@keyframes tmPieceIn {
+    0% {
+        transform: translate(var(--sx), var(--sy)) rotate(var(--sr)) scale(.5);
+        opacity: 0;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, .5);
+    }
+    12% {
+        opacity: 1;
+    }
+    85% {
+        box-shadow: 0 10px 26px rgba(0, 0, 0, .5);
+    }
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    }
+}
+
+/* Brillo que cruza la tarjeta cuando el logo esta completo */
+#tmLoader .tm-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(14, 122, 102, .16) 50%, transparent 60%);
+    transform: translateX(-120%);
+    pointer-events: none;
+    opacity: 0;
+}
+#tmLoader.tm-assembled .tm-card::after {
+    opacity: 1;
+    animation: tmShine 2.6s ease-in-out .3s infinite;
+}
+@keyframes tmShine {
+    0%   { transform: translateX(-120%); }
+    60%, 100% { transform: translateX(120%); }
+}
+
+/* Anillos de presion: arrancan cuando el logo esta completo */
+#tmLoader .tm-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    border: 2px solid var(--ld-teal);
+    opacity: 0;
+    pointer-events: none;
+}
+#tmLoader.tm-assembled .tm-ring {
+    animation: tmRing 2.6s ease-out infinite;
+}
+#tmLoader.tm-assembled .tm-ring:nth-child(2) { animation-delay: .85s; border-color: var(--ld-green); }
+#tmLoader.tm-assembled .tm-ring:nth-child(3) { animation-delay: 1.7s; }
+
+@keyframes tmRing {
+    0%   { transform: scale(1); opacity: .9; }
+    100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* Texto de respaldo si la imagen del logo no carga */
+#tmLoader .tm-fallback-text {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    font-size: 34px;
+    letter-spacing: .08em;
+    color: var(--ld-navy);
+}
+#tmLoader.tm-nologo .tm-card {
+    background: #fff;
+    border-radius: 22px;
+}
+#tmLoader.tm-nologo .tm-fallback-text {
+    display: flex;
 }
 
 /* Frase escrita a maquina */
@@ -245,10 +239,10 @@ html.tm-lock {
 
 @media (prefers-reduced-motion: reduce) {
     #tmLoader .tm-bubbles span,
+    #tmLoader .tm-piece,
     #tmLoader .tm-ring,
-    #tmLoader .tm-logo-wrap { animation: none; }
-    #tmLoader .tm-orbit { animation: none; opacity: 1; }
-    #tmLoader .tm-words { display: none; }
+    #tmLoader .tm-card,
+    #tmLoader .tm-card::after { animation: none !important; }
 }
 </style>
 
@@ -262,17 +256,8 @@ html.tm-lock {
         <div class="tm-ring"></div>
         <div class="tm-ring"></div>
         <div class="tm-ring"></div>
-        <div class="tm-orbit"></div>
-
-        <div class="tm-words" aria-hidden="true">
-            <div class="tm-words-inner">
-                <span class="tm-w tm-w-tecno">TECNO</span>
-                <span class="tm-w tm-w-medic">Medic</span>
-            </div>
-        </div>
-
-        <div class="tm-logo-wrap">
-            <img src="<?= htmlspecialchars($tm_logo) ?>" alt="TECNOMEDIC" />
+        <div class="tm-card" id="tmCard">
+            <div class="tm-fallback-text">TECNOMEDIC</div>
         </div>
     </div>
 
@@ -285,9 +270,18 @@ html.tm-lock {
 
 <script>
 (function () {
-    var ONCE = false;          // true: solo se muestra una vez por sesion del navegador
+    var ONCE = false;         // true: solo se muestra una vez por sesion del navegador
     var MIN_MS = 5200;        // tiempo minimo en pantalla (deja terminar la animacion)
     var MAX_MS = 8000;        // tiempo maximo, por si algun recurso tarda
+    var LOGO_SRC = <?= json_encode($tm_logo, JSON_UNESCAPED_SLASHES) ?>;
+
+    var COLS = 18;             // columnas de piezas
+    var ROWS = 14;             // filas de piezas (5 x 3 = 15 piezas)
+    var CARD_MAX_W = 360;     // ancho maximo de la tarjeta en pixeles
+    var PAD = 0.12;           // margen blanco alrededor del logo
+    var FLY_MS = 1700;        // duracion del vuelo de cada pieza
+    var STAGGER_MS = 800;     // diferencia maxima de salida entre piezas
+
     var loader = document.getElementById('tmLoader');
     var root = document.documentElement;
 
@@ -332,13 +326,120 @@ html.tm-lock {
 
     /* Progreso simulado hasta que cargue la pagina */
     var bar = document.getElementById('tmBar');
-    var progress = 6;
+    var progress = 7;
     bar.style.width = progress + '%';
     var progTimer = setInterval(function () {
         progress += (92 - progress) * 0.06;
         bar.style.width = progress.toFixed(1) + '%';
     }, 200);
 
+    /* ---------- Logo en  piezas ---------- */
+    function loadImage(src) {
+        return new Promise(function (res, rej) {
+            var im = new Image();
+            im.onload = function () { res(im); };
+            im.onerror = rej;
+            im.src = src;
+        });
+    }
+
+    /* Busca el recuadro que ocupa el dibujo del logo, sin los margenes vacios */
+    function measureLogo(img) {
+        var nw = img.naturalWidth, nh = img.naturalHeight;
+        var full = { x: 0, y: 0, w: nw, h: nh };
+        try {
+            var S = Math.min(1, 600 / nw);
+            var cw = Math.max(1, Math.round(nw * S));
+            var ch = Math.max(1, Math.round(nh * S));
+            var c = document.createElement('canvas');
+            c.width = cw; c.height = ch;
+            var cx = c.getContext('2d', { willReadFrequently: true });
+            cx.drawImage(img, 0, 0, cw, ch);
+            var d = cx.getImageData(0, 0, cw, ch).data;
+            var minX = cw, minY = ch, maxX = -1, maxY = -1, x, y, i;
+            for (y = 0; y < ch; y++) {
+                for (x = 0; x < cw; x++) {
+                    i = (y * cw + x) * 4;
+                    if (d[i + 3] > 110 && !(d[i] > 228 && d[i + 1] > 228 && d[i + 2] > 228)) {
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+            }
+            if (maxX < 0) return full;
+            return {
+                x: minX / S,
+                y: minY / S,
+                w: (maxX - minX + 1) / S,
+                h: (maxY - minY + 1) / S
+            };
+        } catch (e) {
+            return full;
+        }
+    }
+
+    function buildPieces(img) {
+        var card = document.getElementById('tmCard');
+        var b = measureLogo(img);
+        var padPx = b.w * PAD;
+        var rx = b.x - padPx, ry = b.y - padPx;
+        var rw = b.w + padPx * 2, rh = b.h + padPx * 2;
+
+        var tileW = Math.round(Math.min(CARD_MAX_W, window.innerWidth * 0.84) / COLS);
+        var cardW = tileW * COLS;
+        var tileH = Math.round(cardW * rh / rw / ROWS);
+        var cardH = tileH * ROWS;
+        card.style.width = cardW + 'px';
+        card.style.height = cardH + 'px';
+
+        var sX = cardW / rw, sY = cardH / rh;
+        var bgW = img.naturalWidth * sX, bgH = img.naturalHeight * sY;
+        var bgX = -rx * sX, bgY = -ry * sY;
+        var dist = Math.max(window.innerWidth, window.innerHeight);
+        var maxDelay = 0;
+
+        for (var r = 0; r < ROWS; r++) {
+            for (var c = 0; c < COLS; c++) {
+                var p = document.createElement('div');
+                p.className = 'tm-piece';
+                p.style.left = (c * tileW) + 'px';
+                p.style.top = (r * tileH) + 'px';
+                p.style.width = tileW + 'px';
+                p.style.height = tileH + 'px';
+                p.style.backgroundImage = 'url("' + img.src + '")';
+                p.style.backgroundSize = bgW + 'px ' + bgH + 'px';
+                p.style.backgroundPosition = (bgX - c * tileW) + 'px ' + (bgY - r * tileH) + 'px';
+
+                /* Direccion de salida: hacia afuera desde la posicion de la pieza, con variacion */
+                var ang = Math.atan2(r - (ROWS - 1) / 2, c - (COLS - 1) / 2) + (Math.random() - 0.5) * 1.3;
+                var far = dist * (0.7 + Math.random() * 0.3);
+                var delay = Math.round(Math.random() * STAGGER_MS);
+                if (delay > maxDelay) maxDelay = delay;
+
+                p.style.setProperty('--sx', Math.round(Math.cos(ang) * far) + 'px');
+                p.style.setProperty('--sy', Math.round(Math.sin(ang) * far) + 'px');
+                p.style.setProperty('--sr', Math.round((Math.random() - 0.5) * 160) + 'deg');
+                p.style.setProperty('--d', delay + 'ms');
+                p.style.setProperty('--fly', FLY_MS + 'ms');
+                card.appendChild(p);
+            }
+        }
+
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(function () {
+            loader.classList.add('tm-assembled');
+        }, reduce ? 0 : maxDelay + FLY_MS);
+    }
+
+    loadImage(LOGO_SRC).then(buildPieces).catch(function (err) {
+        if (window.console) console.error('Loader: no se pudo cargar el logo', LOGO_SRC, err);
+        loader.classList.add('tm-nologo');
+        loader.classList.add('tm-assembled');
+    });
+
+    /* ---------- Cierre del loader ---------- */
     var start = Date.now();
     var done = false;
 

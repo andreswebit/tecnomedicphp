@@ -60,6 +60,9 @@ $etiquetaRol = [
             <a href="<?= b('/portal/recursos.php') ?>"
                 class="nav-item <?= $activo === 'recursos' ? 'active' : '' ?>"><span><img class="tm-thumb"
                         src="<?= $base ?>/static/img/icons/carpeta.ico" alt="" /></span><span>Recursos</span></a>
+            <a href="<?= b('/admin/contactos.php') ?>"
+                class="nav-item <?= $activo === 'contactos' ? 'active' : '' ?>"><span><img class="tm-thumb"
+                        src="<?= $base ?>/static/img/icons/personas2.ico" alt="" /></span><span>Contactos</span></a>
 
             <?php elseif ($rol === 'admin'): ?>
             <a href="<?= b('/admin/tablero.php') ?>"
@@ -79,7 +82,10 @@ $etiquetaRol = [
             <a href="<?= b('/admin/usuarios.php') ?>"
                 class="nav-item <?= $activo === 'usuarios' ? 'active' : '' ?>"><span><img class="tm-thumb"
                         src="<?= $base ?>/static/img/icons/usuarios.ico" alt="" /></span><span>Usuarios</span></a>
-          
+            <a href="<?= b('/admin/contactos.php') ?>"
+                class="nav-item <?= $activo === 'contactos' ? 'active' : '' ?>"><span><img class="tm-thumb"
+                        src="<?= $base ?>/static/img/icons/personas2.ico" alt="" /></span><span>Contactos</span></a>
+
             <a href="<?= b('/admin/recursos.php') ?>"
                 class="nav-item <?= $activo === 'recursos' ? 'active' : '' ?>"><span><img class="tm-thumb"
                         src="<?= $base ?>/static/img/icons/carpeta.ico" alt="" /></span><span>Recursos</span></a>
