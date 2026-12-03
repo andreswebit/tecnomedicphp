@@ -49,7 +49,7 @@ $tel_href = 'tel:' . $tel_plus;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <link rel="stylesheet" href="<?= $base ?>/static/home.css" />
@@ -57,7 +57,7 @@ $tel_href = 'tel:' . $tel_plus;
     <link rel="stylesheet" href="<?= $base ?>/static/tienda.css" />
 </head>
 
-<body>
+<body class="home-v2">
     <?php include __DIR__ . '/includes/loader.php'; ?>
     <!-- NAVBAR -->
     <nav class="navbar" id="navbar">
@@ -68,24 +68,17 @@ $tel_href = 'tel:' . $tel_plus;
 
             </a>
         </div>
-        </div>
+
         <div class="nb-links">
             <a href="#areas">Áreas</a>
             <a href="<?= $base ?>/tienda/ortopedia.php">Tienda</a>
-            <!-- <a href="<?= $base ?>/turnos.php">Turnos</a> -->
             <a href="#equipo">Nosotros</a>
-            <a href="<?= $base ?>/recursos.php">Recursos</a>
-            <a href="<?= $base ?>/presupuesto.php">Presupuesto</a>
             <a href="<?= $base ?>/contacto.php">Contacto</a>
         </div>
         <div style="display:flex;align-items:center;gap:12px;">
             <a href="<?= $base ?>/login.php" class="btn btn-dark"
                 style="border-radius:8px;padding:7px 10px;font-size:11px;">
                 <i class="fa-regular fa-user"></i> Mi Portal
-            </a>
-            <a href="<?= $base ?>/turnos.php" class="btn btn-dark"
-                style="border-radius:8px;padding:7px 10px;font-size:11px;">
-                <i class="fa-regular fa-calendar"></i> Reservar Turno
             </a>
             <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
         </div>
@@ -97,8 +90,6 @@ $tel_href = 'tel:' . $tel_plus;
         <a href="#areas" onclick="closeMobile()">Áreas</a>
         <a href="<?= $base ?>/tienda/" onclick="closeMobile()">Tienda</a>
         <a href="#equipo" onclick="closeMobile()">Nosotros</a>
-        <a href="<?= $base ?>/recursos.php" onclick="closeMobile()">Recursos</a>
-        <a href="<?= $base ?>/presupuesto.php" onclick="closeMobile()">Presupuesto</a>
         <a href="<?= $base ?>/contacto.php" onclick="closeMobile()">Contacto</a>
         <a href="<?= $base ?>/login.php" class="btn btn-green" style="font-size:17px;margin-top:8px;">
             <i class="fa-regular fa-user"></i> Mi Portal
@@ -141,20 +132,18 @@ if ($hero_video_local_ok) {
         <div class="hero-orb hero-orb-2"></div>
         <div class="container">
             <div class="hero-content">
-                <div class="hero-badge"><i class="fa-solid fa-circle-check"></i> Innovación tecnológica aplicada</div>
+                <!-- <div class="hero-badge"><i class="fa-solid fa-circle-check"></i> Innovación tecnológica aplicada</div> -->
                 <h1 class="hero-title">Experiencia y<br><span class="accent">Compromiso</span><br>al Servicio de la
                     Salud</h1>
                 <p class="hero-desc">En TecnoMedic trabajamos para acercar soluciones orientadas a mejorar la calidad de
                     vida de las personas integrando servicios profesionales, equipamiento médico e insumos
                     especializados para la salud.</p>
-                <p class="hero-areas-strip">Audiología &nbsp;•&nbsp; Medicina Hiperbárica &nbsp;•&nbsp; Nutrición
-                    &nbsp;•&nbsp; Ortopedia y Rehabilitación &nbsp;•&nbsp; Equipamiento Médico y Quirúrgico</p>
+
                 <div class="hero-btns">
-                    <a href="#areas" class="btn btn-green"><i class="fa-solid fa-grid-2"></i> Conocer nuestras Áreas</a>
-                    <a href="<?= $base ?>/turnos.php" class="btn btn-outline"><i
-                            class="fa-regular fa-calendar-check"></i> Reservar Turno</a>
-                    <a href="<?= $base ?>/tienda/" class="btn btn-outline"><i class="fa-solid fa-cart-shopping"></i> Ir
-                        a la Tienda</a>
+                    <a href="<?= $base ?>/turnos.php" class="btn btn-green"><i class="fa-regular fa-calendar-check"></i>
+                        Reservar turno</a>
+                    <a href="#areas" class="btn btn-outline">Conocer nuestras áreas <i
+                            class="fa-solid fa-grid-2"></i></a>
                 </div>
                 <div class="hero-stats">
                     <div>
@@ -173,6 +162,26 @@ if ($hero_video_local_ok) {
             </div>
         </div>
     </section>
+
+    <!-- CIFRAS -->
+    <section class="stats-band" aria-label="TecnoMedic en cifras">
+        <div class="container stats-band-inner">
+            <div>
+                <div class="stat-num">+5000</div>
+                <div class="stat-lbl">Pacientes tratados</div>
+            </div>
+            <div>
+                <div class="stat-num">+25</div>
+                <div class="stat-lbl">Años de experiencia</div>
+            </div>
+            <div>
+                <div class="stat-num">Equipamiento</div>
+                <div class="stat-lbl">De última generación</div>
+            </div>
+        </div>
+    </section>
+
+
 
     <!-- STRIP -->
     <div class="strip" aria-hidden="true">
@@ -448,82 +457,84 @@ try {
         <div class="container">
             <div class="section-label">Nuestras Áreas</div>
             <h2
-                style="font-family:'Poppins',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(36px,5vw,54px);color:var(--navy);line-height:1.02;">
+                style="font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(36px,5vw,54px);color:var(--navy);line-height:1.02;">
                 SOLUCIONES INTEGRALES<br>PARA CADA NECESIDAD</h2>
             <div class="areas-grid">
-
-                <div class="area-card">
-                    <div class="area-img area-img--placeholder"><img src="<?= $base ?>/static/img/areas/AudiologiaL.png"
-                            alt="Audiología"></div>
-                    <div class="area-body">
-                        <!-- <div class="area-title"><i class="fa-solid fa-headphones"></i> Audiología</div>
-                        <p class="area-desc">Diagnóstico, tratamiento y rehabilitación de la salud auditiva.</p> -->
-                        <a href="<?= $base ?>/areas/audiologia.php" style=" bottom: 10px;  position: relative ;"
-                            class="btn btn-green btn-sm">Conocer más</a>
+                <!-- AUDIOLOGÍA -->
+                <a class="area-card area-card--teal" href="<?= $base ?>/areas/audiologia.php">
+                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
+                    <div class="ac-box">
+                        <div class="ac-title"><i class="fa-solid fa-headphones" aria-hidden="true"></i> Audiología</div>
+                        <p class="ac-desc">Diagnóstico, tratamiento y rehabilitación de la salud auditiva.</p>
                     </div>
-
-                </div>
-
-                <div class="area-card">
-                    <div class="area-img area-img--placeholder"><img
-                            src="<?= $base ?>/static/img/areas/chiperbaricaL.png" alt="Medicina Hiperbárica"></div>
-                    <div class="area-body">
-                        <!-- <div class="area-title"><i class="fa-solid fa-lungs"></i> Medicina Hiperbárica</div>
-                        <p class="area-desc">Oxigenoterapia hiperbárica con protocolos supervisados por profesionales.
-                        </p> -->
-                        <a href="<?= $base ?>/areas/medicina-hiperbarica.php"
-                            style=" bottom: 10px; position: relative ;" class="btn btn-green btn-sm">Conocer más</a>
+                    <div class="ac-objs" aria-hidden="true">
+                        <img src="<?= $base ?>/static/img/areas/audifono.png" alt="" loading="lazy">
                     </div>
-                </div>
-
-                <div class="area-card">
-                    <div class="area-img area-img--placeholder"><img src="<?= $base ?>/static/img/areas/nutricionL.png"
-                            alt="Nutrición"></div>
-                    <div class="area-body">
-
-                        <a href="<?= $base ?>/areas/nutricion.php" style=" bottom: 10px; position: relative ;"
-                            class="btn btn-green btn-sm">Conocer más</a>
+                    <span class="ac-cta">Conocer más <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <!-- MEDICINA HIPERBÁRICA -->
+                <a class="area-card area-card--navy" href="<?= $base ?>/areas/medicina-hiperbarica.php">
+                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
+                    <div class="ac-box">
+                        <div class="ac-title"><i class="fa-solid fa-lungs" aria-hidden="true"></i> Medicina Hiperbárica</div>
+                        <p class="ac-desc">Oxigenoterapia hiperbárica con protocolos supervisados por profesionales.</p>
                     </div>
-                </div>
-
-                <div class="area-card">
-                    <div class="area-img area-img--placeholder"><img src="<?= $base ?>/static/img/areas/ortopediaL.png"
-                            alt="Ortopedia y Rehabilitación">
+                    <div class="ac-objs" aria-hidden="true">
+                        <img src="<?= $base ?>/static/img/areas/hiperbarica.png" alt="" loading="lazy">
                     </div>
-                    <div class="area-body">
-                        <!-- <div class="area-title"><i class="fa-solid fa-wheelchair"></i> Ortopedia y Rehabilitación</div>
-                        <p class="area-desc">Movilidad, recuperación funcional y soluciones adaptadas a cada necesidad.
-                        </p> -->
-                        <a href="<?= $base ?>/areas/ortopedia-rehabilitacion.php"
-                            style=" bottom: 10px; position: relative ;" class="btn btn-green btn-sm">Conocer más</a>
+                    <span class="ac-cta">Conocer más <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <!-- NUTRICIÓN -->
+                <a class="area-card area-card--lima" href="<?= $base ?>/areas/nutricion.php">
+                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
+                    <div class="ac-box">
+                        <div class="ac-title"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i> Nutrición</div>
+                        <p class="ac-desc">Nutrición clínica, funcional y deportiva con evaluación profesional.</p>
                     </div>
-                </div>
-
-                <div class="area-card">
-                    <div class="area-img area-img--placeholder"><img src="<?= $base ?>/static/img/areas/insumosL.png"
-                            alt="Equipamiento Médico y Quirúrgico"></div>
-                    <div class="area-body">
-                        <!-- <div class="area-title"><i class="fa-solid fa-kit-medical"></i> Equipamiento Médico y Quirúrgico
-                        </div>
-                        <p class="area-desc">Equipamiento médico, quirúrgico y respiratorio para uso profesional y
-                            domiciliario.</p> -->
-                        <a href="<?= $base ?>/areas/equipamiento-medico.php" style=" bottom: 10px; position: relative ;"
-                            class="btn btn-green btn-sm">Conocer más</a>
+                    <div class="ac-objs" aria-hidden="true">
+                        <img src="<?= $base ?>/static/img/areas/nutri2.png" alt="" loading="lazy">
                     </div>
-                </div>
-                <div class="area-card">
-                    <div class="area-img area-img--placeholder"><img src="<?= $base ?>/static/img/areas/alquilerL.png"
-                            alt="Alquiler de Equipamiento "></div>
-                    <div class="area-body">
-                        <!-- <div class="area-title"><i class="fa-solid fa-kit-medical"></i> Alquiler de Equipamiento
-                        </div>
-                        <p class="area-desc">Alquiler de Equipamiento médico y tanques de oxigeno</p> -->
-                        <a href="<?= $base ?>/areas/alquiler-equipamiento.php"
-                            style=" bottom: 10px; position: relative ;" class="btn btn-green btn-sm">Conocer más</a>
+                    <span class="ac-cta">Conocer más <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <!-- ORTOPEDIA Y REHABILITACIÓN -->
+                <a class="area-card area-card--navy" href="<?= $base ?>/areas/ortopedia-rehabilitacion.php">
+                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
+                    <div class="ac-box">
+                        <div class="ac-title"><i class="fa-solid fa-wheelchair" aria-hidden="true"></i> Ortopedia y Rehabilitación</div>
+                        <p class="ac-desc">Movilidad, recuperación funcional y soluciones adaptadas a cada necesidad.</p>
                     </div>
-                </div>
+                    <div class="ac-objs" aria-hidden="true">
+                        <img src="<?= $base ?>/static/img/areas/silla.png" alt="" loading="lazy">
+                    </div>
+                    <span class="ac-cta">Conocer más <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <!-- EQUIPAMIENTO MÉDICO Y QUIRÚRGICO -->
+                <a class="area-card area-card--lima" href="<?= $base ?>/areas/equipamiento-medico.php">
+                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
+                    <div class="ac-box">
+                        <div class="ac-title"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i> Equipamiento Médico y Quirúrgico</div>
+                        <p class="ac-desc">Equipamiento médico, quirúrgico y respiratorio para uso profesional y domiciliario.</p>
+                    </div>
+                    <div class="ac-objs" aria-hidden="true">
+                        <img src="<?= $base ?>/static/img/areas/insumos.png" alt="" loading="lazy">
+                    </div>
+                    <span class="ac-cta">Conocer más <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <!-- ALQUILER DE EQUIPAMIENTO -->
+                <a class="area-card area-card--teal" href="<?= $base ?>/areas/alquiler-equipamiento.php">
+                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
+                    <div class="ac-box">
+                        <div class="ac-title"><i class="fa-solid fa-truck-medical" aria-hidden="true"></i> Alquiler de Equipamiento</div>
+                        <p class="ac-desc">Alquiler de equipamiento médico y tanques de oxígeno.</p>
+                    </div>
+                    <div class="ac-objs" aria-hidden="true">
+                        <img src="<?= $base ?>/static/img/areas/oxigeno.png" alt="" loading="lazy">
+                        <img src="<?= $base ?>/static/img/areas/camilla.png" alt="" loading="lazy">
+                    </div>
+                    <span class="ac-cta">Conocer más <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
             </div>
-        </div>
+            </div>
     </section>
 
     <!-- CONVENIOS Y BENEFICIOS -->
@@ -531,7 +542,7 @@ try {
         <div class="container">
             <div class="section-label">Convenios y Beneficios</div>
             <h2
-                style="font-family:'Poppins',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,44px);color:var(--navy);line-height:1.02;">
+                style="font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,44px);color:var(--navy);line-height:1.02;">
                 TRABAJAMOS CON<br>TU OBRA SOCIAL</h2>
             <p style="text-align:center;color:#64748b;max-width:600px;margin:16px auto 0;font-size:15px;">
                 Tenemos convenio con las principales obras sociales y prepagas de la región para que accedas a nuestros
@@ -806,7 +817,7 @@ try {
         <div class="container" style="margin-top: 40px;">
             <div class="section-label">Tienda Virtual</div>
             <h2
-                style="font-family:'Poppins',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,44px);color:var(--navy);line-height:1.02;">
+                style="font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,44px);color:var(--navy);line-height:1.02;">
                 PRODUCTOS<br>DESTACADOS</h2>
             <div class="tienda-grid">
                 <?php                 
@@ -830,7 +841,7 @@ try {
                     <div>
                         <div class="section-label">Publicaciones &amp; Novedades</div>
                         <h2
-                            style="font-family:'Poppins',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,44px);color:var(--navy);">
+                            style="font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,44px);color:var(--navy);">
                             ÚLTIMAS NOTICIAS</h2>
                     </div>
                     <a href="<?= htmlspecialchars($social_instagram_url) ?>" target="_blank" class="btn btn-green"

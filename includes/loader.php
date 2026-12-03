@@ -20,7 +20,7 @@ $tm_bg   = $tm_base . '/static/img/loader-bg.jpg';
     align-items: center;
     justify-content: center;
     gap: 40px;
-    background: var(--ld-navy) url('<?= htmlspecialchars($tm_bg) ?>') center / cover no-repeat;
+    background: #E7E5DD url('<?= htmlspecialchars($tm_bg) ?>') center / cover no-repeat;
     overflow: hidden;
     transition: opacity .6s ease, visibility .6s ease;
 }
@@ -37,7 +37,7 @@ html.tm-lock {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(11, 37, 69, .72);
+    /* background: rgba(11, 37, 69, .72); */
     z-index: 0;
 }
 #tmLoader > * {
@@ -49,7 +49,7 @@ html.tm-lock {
     inset: 0;
 }
 
-/* Burbujas de oxigeno */
+/* Burbujas de oxigeno
 #tmLoader .tm-bubbles span {
     position: absolute;
     bottom: -40px;
@@ -71,7 +71,7 @@ html.tm-lock {
 #tmLoader .tm-bubbles span:nth-child(9)  { left: 79%; animation-delay: 4s;   width: 9px;  height: 9px; }
 #tmLoader .tm-bubbles span:nth-child(10) { left: 88%; animation-delay: 1.6s; }
 #tmLoader .tm-bubbles span:nth-child(11) { left: 94%; animation-delay: 5s;   width: 16px; height: 16px; }
-#tmLoader .tm-bubbles span:nth-child(12) { left: 48%; animation-delay: 6.2s; width: 11px; height: 11px; }
+#tmLoader .tm-bubbles span:nth-child(12) { left: 48%; animation-delay: 6.2s; width: 11px; height: 11px; } */
 
 @keyframes tmRise {
     0%   { transform: translateY(0) scale(.6); opacity: 0; }
@@ -203,7 +203,7 @@ html.tm-lock {
     font-weight: 700;
     font-size: clamp(16px, 3vw, 24px);
     letter-spacing: .02em;
-    color: #fff;
+    color: var(--ld-navy);
     min-height: 1.4em;
 }
 #tmLoader .tm-phrase::after {
@@ -221,7 +221,7 @@ html.tm-lock {
 }
 
 /* Barra de progreso */
-#tmLoader .tm-bar {
+/* #tmLoader .tm-bar {
     width: min(260px, 70vw);
     height: 4px;
     border-radius: 4px;
@@ -235,10 +235,10 @@ html.tm-lock {
     border-radius: 4px;
     background: linear-gradient(90deg, var(--ld-teal), var(--ld-green));
     transition: width .35s ease;
-}
+} */
 
 @media (prefers-reduced-motion: reduce) {
-    #tmLoader .tm-bubbles span,
+    /* #tmLoader .tm-bubbles span, */
     #tmLoader .tm-piece,
     #tmLoader .tm-ring,
     #tmLoader .tm-card,
@@ -247,10 +247,10 @@ html.tm-lock {
 </style>
 
 <div id="tmLoader" role="status" aria-live="polite" aria-label="Cargando">
-    <div class="tm-bubbles" aria-hidden="true">
+    <!-- <div class="tm-bubbles" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
+    </div> -->
 
     <div class="tm-stage">
         <div class="tm-ring"></div>
@@ -270,17 +270,17 @@ html.tm-lock {
 
 <script>
 (function () {
-    var ONCE = false;         // true: solo se muestra una vez por sesion del navegador
-    var MIN_MS = 5200;        // tiempo minimo en pantalla (deja terminar la animacion)
-    var MAX_MS = 8000;        // tiempo maximo, por si algun recurso tarda
+    var ONCE = true;         // true: solo se muestra una vez por sesion del navegador
+    var MIN_MS = 3000;        // tiempo minimo en pantalla (deja terminar la animacion)
+    var MAX_MS = 6000;        // tiempo maximo, por si algun recurso tarda
     var LOGO_SRC = <?= json_encode($tm_logo, JSON_UNESCAPED_SLASHES) ?>;
 
-    var COLS = 18;             // columnas de piezas
-    var ROWS = 14;             // filas de piezas (5 x 3 = 15 piezas)
-    var CARD_MAX_W = 360;     // ancho maximo de la tarjeta en pixeles
+    var COLS = 10;             // columnas de piezas
+    var ROWS = 7;             // filas de piezas (5 x 3 = 15 piezas)
+    var CARD_MAX_W = 260;     // ancho maximo de la tarjeta en pixeles
     var PAD = 0.12;           // margen blanco alrededor del logo
-    var FLY_MS = 1700;        // duracion del vuelo de cada pieza
-    var STAGGER_MS = 800;     // diferencia maxima de salida entre piezas
+    var FLY_MS = 1300;        // duracion del vuelo de cada pieza
+    var STAGGER_MS = 500;     // diferencia maxima de salida entre piezas
 
     var loader = document.getElementById('tmLoader');
     var root = document.documentElement;
@@ -295,7 +295,7 @@ html.tm-lock {
     root.classList.add('tm-lock');
 
     /* Frases escritas a maquina */
-    var phrases = ['Innovacion , tecnologia y compromiso al servicio de tu Salud'];
+    var phrases = ['Mejoramos tu calidad de vida'];
     var phraseEl = document.getElementById('tmPhrase');
     var pi = 0, ci = 0, erasing = false, typeTimer;
 
@@ -326,12 +326,12 @@ html.tm-lock {
 
     /* Progreso simulado hasta que cargue la pagina */
     var bar = document.getElementById('tmBar');
-    var progress = 7;
+    var progress = 3;
     bar.style.width = progress + '%';
     var progTimer = setInterval(function () {
-        progress += (92 - progress) * 0.06;
+        progress += (80 - progress) * 0.05;
         bar.style.width = progress.toFixed(1) + '%';
-    }, 200);
+    }, 100);
 
     /* ---------- Logo en  piezas ---------- */
     function loadImage(src) {
