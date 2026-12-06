@@ -5,8 +5,8 @@
     "semantic_hash": ""
   },
   "admin/config_sitio.php": {
-    "mtime": 1792938384.71358,
-    "ast_hash": "a1ecab2a07ac8a4b2720260a1e18f6f3",
+    "mtime": 1796426478.3562112,
+    "ast_hash": "b3a531abbc8bd9bf43fa5718e2963c4a",
     "semantic_hash": ""
   },
   "admin/consultar_dni.php": {
@@ -285,8 +285,8 @@
     "semantic_hash": ""
   },
   "index.php": {
-    "mtime": 1796083297.6386235,
-    "ast_hash": "a56659b5bdc67c76dd66871f02ae204f",
+    "mtime": 1796516998.7920747,
+    "ast_hash": "37125b005df53f398d64db06c381b411",
     "semantic_hash": ""
   },
   "login.php": {
@@ -1284,11 +1284,6 @@
     "ast_hash": "2065d1e4f5f94ecf46a2443c47c3af1f",
     "semantic_hash": ""
   },
-  "static/img/fondo/IMG_5858.JPG": {
-    "mtime": 1792273679.9085753,
-    "ast_hash": "ebad7c2e7cd250fc1d1e90fa7d572940",
-    "semantic_hash": ""
-  },
   "static/img/icons/reloj.png": {
     "mtime": 1792683737.6434567,
     "ast_hash": "a77ca42ff63259ff8a52579376c29e70",
@@ -1545,8 +1540,8 @@
     "semantic_hash": ""
   },
   "includes/loader.php": {
-    "mtime": 1795215257.460683,
-    "ast_hash": "fb031862225989e4a1930732a353cbf3",
+    "mtime": 1796166643.9657202,
+    "ast_hash": "a7cffe65110a06b95dd306c34a987380",
     "semantic_hash": ""
   },
   "areas/alquiler-equipamiento.php": {
@@ -5185,8 +5180,8 @@
     "semantic_hash": ""
   },
   "static/img/areas/insumos.png": {
-    "mtime": 1787181523.2941422,
-    "ast_hash": "25d07d39f713debebac1a8f8838b9808",
+    "mtime": 1796256277.0773177,
+    "ast_hash": "17ec5778604603cef8d95266f1057de1",
     "semantic_hash": ""
   },
   "static/img/areas/insumosL.png": {
@@ -5372,6 +5367,71 @@
   "storage/novedades/novedad_6adfcaba82893.jpg": {
     "mtime": 1793051322.5214336,
     "ast_hash": "9afe5c0d35938b33bf4b765d87f41b6e",
+    "semantic_hash": ""
+  },
+  "static/img/areas/audifono.png": {
+    "mtime": 1796256147.885109,
+    "ast_hash": "391966ea4798c3d009b4235c927ec9d9",
+    "semantic_hash": ""
+  },
+  "static/img/areas/camilla.png": {
+    "mtime": 1795823630.7452772,
+    "ast_hash": "b43a1307118109b524cb836ad6207d81",
+    "semantic_hash": ""
+  },
+  "static/img/areas/fondoarea.png": {
+    "mtime": 1796249450.0523205,
+    "ast_hash": "6dd5090cefa1ea7dd32f18d402575a2a",
+    "semantic_hash": ""
+  },
+  "static/img/areas/fondoareagris.png": {
+    "mtime": 1796251105.8106499,
+    "ast_hash": "b1c747c844734d706fa48be3953bb461",
+    "semantic_hash": ""
+  },
+  "static/img/areas/hiperbarica.png": {
+    "mtime": 1795821044.4134946,
+    "ast_hash": "0f9edb4de8e26053b88090f19bd76aa8",
+    "semantic_hash": ""
+  },
+  "static/img/areas/nutri.png": {
+    "mtime": 1795818932.9748652,
+    "ast_hash": "302ecba8e11d6fb87e38133961b7abeb",
+    "semantic_hash": ""
+  },
+  "static/img/areas/nutri2.png": {
+    "mtime": 1796256406.1717975,
+    "ast_hash": "92e20c1b241a5eb2de17ca201eb3902f",
+    "semantic_hash": ""
+  },
+  "static/img/areas/nutri3.png": {
+    "mtime": 1795819442.7482238,
+    "ast_hash": "8c5b58b476d6afc2485cf39dbe8c70e7",
+    "semantic_hash": ""
+  },
+  "static/img/areas/oxigeno.png": {
+    "mtime": 1795823587.4642038,
+    "ast_hash": "fb5c324de5055de1acd199904cbcf515",
+    "semantic_hash": ""
+  },
+  "static/img/areas/silla.png": {
+    "mtime": 1795821933.669293,
+    "ast_hash": "9453e7fe3195a0af507a87dcdacfebe5",
+    "semantic_hash": ""
+  },
+  "static/img/fondo/atencion.jpg": {
+    "mtime": 1796330538.0214865,
+    "ast_hash": "28afcdc341b251576645160d18217e00",
+    "semantic_hash": ""
+  },
+  "static/img/fondo/atencion1.jpg": {
+    "mtime": 1739270710.0,
+    "ast_hash": "a0b3beb8faba88b9450a6c337b95df60",
+    "semantic_hash": ""
+  },
+  "static/img/fondo/camaras.JPG": {
+    "mtime": 1792273679.9085753,
+    "ast_hash": "ebad7c2e7cd250fc1d1e90fa7d572940",
     "semantic_hash": ""
   }
 }

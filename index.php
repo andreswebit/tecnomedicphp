@@ -23,7 +23,7 @@ $contact_telefono = @config_get('contact_telefono') ?: '(3794) 34-9278';
 $contact_direccion = @config_get('contact_direccion') ?: 'C. Pellegrini 799, Corrientes';
 $contact_horarios = @config_get('contact_horarios') ?: 'Lun–Vie 8:00–18:00 · Sáb 9:00–13:00';
 
-$contact_whatsapp_number = @config_get('contact_whatsapp_number') ?: '5493794775341';
+$contact_whatsapp_number = @config_get('contact_whatsapp_number') ?: '5493794349278';
 $wa_url = 'https://wa.me/' . preg_replace('/[^0-9]/', '', (string)$contact_whatsapp_number);
 
 $social_instagram_url = @config_get('social_instagram_url') ?: '<?= htmlspecialchars($social_instagram_url) ?>';
@@ -145,7 +145,7 @@ if ($hero_video_local_ok) {
                     <a href="#areas" class="btn btn-outline">Conocer nuestras áreas <i
                             class="fa-solid fa-grid-2"></i></a>
                 </div>
-                <div class="hero-stats">
+                <!-- <div class="hero-stats">
                     <div>
                         <div class="stat-num">+5000</div>
                         <div class="stat-lbl">Pacientes tratados</div>
@@ -158,7 +158,7 @@ if ($hero_video_local_ok) {
                         <div class="stat-num">Equipamiento</div>
                         <div class="stat-lbl">De última generación<i class="ion-volume-high"></i></div>
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
     </section>
@@ -181,9 +181,9 @@ if ($hero_video_local_ok) {
         </div>
     </section>
 
-
-
-    <!-- STRIP -->
+<!-- STRIP -->
+<section class="strip-section" >
+    
     <div class="strip" aria-hidden="true">
         <div class="strip-inner">
             <span>Oxigenoterapia Hiperbárica</span><i class="fa-solid fa-diamond"></i>
@@ -201,6 +201,7 @@ if ($hero_video_local_ok) {
             <span>Revitalair 430</span><i class="fa-solid fa-diamond"></i>
         </div>
     </div>
+</section>
 
     <?php
 require_once __DIR__ . '/includes/db_novedades.php';
@@ -266,7 +267,7 @@ try {
                             <li><i class="fa-solid fa-circle-check"></i> OHB para acelerar la cicatrización</li>
                             <li><i class="fa-solid fa-circle-check"></i> Equipo médico multidisciplinario</li>
                         </ul>
-                        <a href="<?= $base ?>/turnos.php" class="btn btn-green" style="width:fit-content;"><i
+                        <a href="<?= $base ?>/turnos.php" class="btn btn-bg" style="width:fit-content;"><i
                                 class="fa-regular fa-calendar"></i> Contactar</a>
                     </div>
                     <div class="ncar-visual">
@@ -295,7 +296,7 @@ try {
                             <li><i class="fa-solid fa-circle-check"></i> Heridas post-quirúrgicas y quemaduras</li>
                             <li><i class="fa-solid fa-circle-check"></i> Osteomielitis crónica</li>
                         </ul>
-                        <a href="<?= $base ?>/turnos.php" class="btn btn-green" style="width:fit-content;"><i
+                        <a href="<?= $base ?>/turnos.php" class="btn btn-bg" style="width:fit-content;"><i
                                 class="fa-regular fa-calendar"></i> Contactar</a>
                     </div>
                     <div class="ncar-visual">
@@ -325,7 +326,7 @@ try {
                             </li>
                             <li><i class="fa-solid fa-circle-check"></i> Mejora del rendimiento y energía celular</li>
                         </ul>
-                        <a href="<?= htmlspecialchars($wa_url) ?>" target="_blank" class="btn btn-green"
+                        <a href="<?= htmlspecialchars($wa_url) ?>" target="_blank" class="btn btn-bg"
                             style="width:fit-content;"><i class="fa-brands fa-whatsapp"></i> Consultar</a>
                     </div>
                     <div class="ncar-visual">
@@ -355,7 +356,7 @@ try {
                             <li><i class="fa-solid fa-circle-check"></i> Monitoreo continuo del paciente</li>
                             <li><i class="fa-solid fa-circle-check"></i> Puede leer, escuchar música o descansar</li>
                         </ul>
-                        <a href="<?= $base ?>/turnos.php" class="btn btn-green" style="width:fit-content;"><i
+                        <a href="<?= $base ?>/turnos.php" class="btn btn-bg" style="width:fit-content;"><i
                                 class="fa-regular fa-calendar-check"></i> Empezar tratamiento</a>
                     </div>
                     <div class="ncar-visual">
@@ -410,7 +411,7 @@ try {
                         </ul>
                         <?php endif; ?>
                         <?php endif; ?>
-                        <a href="<?= $base ?>/turnos.php" class="btn btn-green" style="width:fit-content;"><i
+                        <a href="<?= $base ?>/turnos.php" class="btn btn-bg" style="width:fit-content;"><i
                                 class="fa-regular fa-calendar-check"></i> Contactar</a>
                     </div>
                     <div class="ncar-visual">
@@ -475,7 +476,7 @@ try {
                 <!-- MEDICINA HIPERBÁRICA -->
                 <a class="area-card area-card--navy" href="<?= $base ?>/areas/medicina-hiperbarica.php">
                     <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
-                    <div class="ac-box">
+                    <div class="ac-box1">
                         <div class="ac-title"><i class="fa-solid fa-lungs" aria-hidden="true"></i> Medicina Hiperbárica</div>
                         <p class="ac-desc">Oxigenoterapia hiperbárica con protocolos supervisados por profesionales.</p>
                     </div>
@@ -487,7 +488,7 @@ try {
                 <!-- NUTRICIÓN -->
                 <a class="area-card area-card--lima" href="<?= $base ?>/areas/nutricion.php">
                     <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
-                    <div class="ac-box">
+                    <div class="ac-box2">
                         <div class="ac-title"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i> Nutrición</div>
                         <p class="ac-desc">Nutrición clínica, funcional y deportiva con evaluación profesional.</p>
                     </div>
@@ -499,7 +500,7 @@ try {
                 <!-- ORTOPEDIA Y REHABILITACIÓN -->
                 <a class="area-card area-card--navy" href="<?= $base ?>/areas/ortopedia-rehabilitacion.php">
                     <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
-                    <div class="ac-box">
+                    <div class="ac-box1">
                         <div class="ac-title"><i class="fa-solid fa-wheelchair" aria-hidden="true"></i> Ortopedia y Rehabilitación</div>
                         <p class="ac-desc">Movilidad, recuperación funcional y soluciones adaptadas a cada necesidad.</p>
                     </div>
@@ -511,7 +512,7 @@ try {
                 <!-- EQUIPAMIENTO MÉDICO Y QUIRÚRGICO -->
                 <a class="area-card area-card--lima" href="<?= $base ?>/areas/equipamiento-medico.php">
                     <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
-                    <div class="ac-box">
+                    <div class="ac-box2">
                         <div class="ac-title"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i> Equipamiento Médico y Quirúrgico</div>
                         <p class="ac-desc">Equipamiento médico, quirúrgico y respiratorio para uso profesional y domiciliario.</p>
                     </div>
@@ -529,6 +530,8 @@ try {
                     </div>
                     <div class="ac-objs" aria-hidden="true">
                         <img src="<?= $base ?>/static/img/areas/oxigeno.png" alt="" loading="lazy">
+                        </div>
+                    <div class="ac-objs" aria-hidden="true">
                         <img src="<?= $base ?>/static/img/areas/camilla.png" alt="" loading="lazy">
                     </div>
                     <span class="ac-cta">Conocer más <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
@@ -538,15 +541,15 @@ try {
     </section>
 
     <!-- CONVENIOS Y BENEFICIOS -->
-    <section id="convenios" style="background:#f8fafc;">
+    <section id="convenios" style="background:var(--area-navy);">
         <div class="container">
             <div class="section-label">Convenios y Beneficios</div>
             <h2
-                style="font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,44px);color:var(--navy);line-height:1.02;">
+                style="font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,50px);color:var(--teal-dk);line-height:1.02;">
                 TRABAJAMOS CON<br>TU OBRA SOCIAL</h2>
-            <p style="text-align:center;color:#64748b;max-width:600px;margin:16px auto 0;font-size:15px;">
-                Tenemos convenio con las principales obras sociales y prepagas de la región para que accedas a nuestros
-                servicios con mayor cobertura.
+            <p style="text-align:justify;color:#64748b;max-width:600px;margin:16px auto 0;font-size:20px;">
+                        -> Tenemos convenio con las principales obras sociales y prepagas de la región para que accedas a nuestros
+                servicios con mayor cobertura. Además contamos con descuentos especiales para pacientes particulares y deportistas.
             </p>
             <div class="convenios-grid">
                 <?php foreach (['PAMI','IOSCOR','OSDE','ISSUNNE','Galeno','Medifé','OSECAC','OSPAT','OSSACRA'] as $convenio): ?>
@@ -588,7 +591,7 @@ try {
             </div>
 
 
-            <p style="text-align:center;color:#94a3b8;font-size:13px;margin-top:20px;">
+            <p style="text-align:center;color:#94a3b8;font-size:18px;margin-top:20px;">
                 ¿No ves tu obra social? <a href="<?= htmlspecialchars($wa_url) ?>" target="_blank"
                     style="color:var(--teal);font-weight:600;">Consultanos por WhatsApp</a>, la mayoría cuenta con
                 reintegro.
@@ -597,23 +600,37 @@ try {
     </section>
 
     <!-- TESTIMONIOS -->
-    <section id="testimonios" class="testim-scroll">
-        <div class="testim-sticky">
-            <div class="container testim-layout">
-                <div class="testim-orbit-wrap">
-                    <div class="testim-orbit" id="testimOrbit">
-                        <div class="testim-table" id="testimTable"></div>
-
-                        <?php
+    <section id="testimonios" class="tm2-section" aria-labelledby="testimTitle">
+        <div class="container">
+            <div class="tm2-head">
+                <div>
+                    <div class="section-label">Lo que dicen nuestros pacientes</div>
+                    <h2 class="sec-title" id="testimTitle">Testimonios <em>reales</em></h2>
+                </div>
+                <div class="nw-controls">
+                    <button type="button" id="testimPrev" aria-label="Testimonio anterior"><i
+                            class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <button type="button" id="testimNext" aria-label="Testimonio siguiente"><i
+                            class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <?php
             $testimonios_home = [];
             try {
                 $testimonios_home = array_filter(testimonios_listar(), fn($t) => $t['activo']);
                 $testimonios_home = array_slice($testimonios_home, 0, 6); // Máximo 6 testimonios
             } catch (Throwable $e) { /* BD sin tablas todavía → fallback hardcoded */ }
             ?>
-                        <!-- Carrusel automático de testimonios -->
-                        <div class="testim-grid">
-                            <?php
+            <div class="tm2-track" id="testimTrack" tabindex="0" role="region" aria-label="Testimonios de pacientes">
+                <?php
+                $testimonio_media_url = static function (?string $ruta) use ($base): string {
+                    $ruta = trim((string)$ruta);
+                    if ($ruta === '') return '';
+                    return preg_match('#^https?://#i', $ruta)
+                        ? $ruta
+                        : $base . '/' . ltrim($ruta, '/');
+                };
+
                 // Mezclar testimonios de la BD con los 4 hardcoded (fallback) si la BD está vacía
                 $testim_default = [
                     [
@@ -660,53 +677,37 @@ try {
                     $video_id = 'tmVideo' . $i;
                     $tipo = $t['media_tipo'] ?? 'imagen';
                 ?>
-                            <div class="testim-card">
-                                <div class="testim-media" id="<?= $media_id ?>">
-                                    <?php if ($tipo === 'video'): ?>
-                                    <img class="tm-thumb" src="<?= htmlspecialchars($t['video_thumb'] ?? '') ?>"
-                                        alt="<?= htmlspecialchars($t['nombre']) ?>" loading="lazy" />
-                                    <video class="tm-video" id="<?= $video_id ?>" controls preload="none">
-                                        <source src="<?= htmlspecialchars($t['media_url'] ?? '') ?>" type="video/mp4" />
-                                    </video>
-                                    <div class="tm-play-btn"
-                                        onclick="playTestimVideo('<?= $media_id ?>','<?= $video_id ?>')">
-                                        <div class="tm-play-icon"><i class="fa-solid fa-play"></i></div>
-                                    </div>
-                                    <div class="tm-video-badge"><i class="fa-solid fa-video"></i> Video</div>
-                                    <?php else: ?>
-                                    <img class="tm-thumb" src="<?= htmlspecialchars($t['media_url'] ?? '') ?>"
-                                        alt="<?= htmlspecialchars($t['nombre']) ?>" loading="lazy" />
-                                    <?php endif; ?>
-                                </div>
-                                <div class="testim-body">
-                                    <div class="testim-brand">TECNOMEDIC SALUD</div>
-                                    <div class="testim-icon"><i class="fa-solid fa-quote-left"></i></div>
-                                    <div class="testim-quote"><?= nl2br(htmlspecialchars($t['texto'])) ?></div>
-                                    <?php if (!empty($t['resultado'])): ?>
-                                    <div class="testim-result"><?= htmlspecialchars($t['resultado']) ?></div>
-                                    <?php endif; ?>
-                                    <div class="testim-name"><?= htmlspecialchars($t['nombre']) ?></div>
-                                    <?php if (!empty($t['rol'])): ?>
-                                    <div class="testim-role"><?= htmlspecialchars($t['rol']) ?></div>
-                                    <?php endif; ?>
-                                    <div class="testim-badge"><i class="fa-solid fa-circle-check"></i> Verificado</div>
-                                </div>
-                            </div>
-                            <?php endforeach; ?>
-                        </div><!-- /testim-grid -->
-                        <div class="testim-carousel-controls" aria-label="Controles de testimonios">
-                            <button type="button" id="testimPrev" aria-label="Testimonio anterior"><i
-                                    class="fa-solid fa-chevron-left"></i></button>
-                            <button type="button" id="testimNext" aria-label="Testimonio siguiente"><i
-                                    class="fa-solid fa-chevron-right"></i></button>
+                <div class="tm2-card">
+                    <div class="testim-media" id="<?= $media_id ?>">
+                        <?php if ($tipo === 'video'): ?>
+                        <img class="tm-thumb" src="<?= htmlspecialchars($testimonio_media_url($t['video_thumb'] ?? null)) ?>"
+                            alt="<?= htmlspecialchars($t['nombre']) ?>" loading="lazy" />
+                        <video class="tm-video" id="<?= $video_id ?>" controls playsinline preload="metadata">
+                            <source src="<?= htmlspecialchars($testimonio_media_url($t['media_url'] ?? null)) ?>" type="video/mp4" />
+                        </video>
+                        <div class="tm-play-btn" onclick="playTestimVideo('<?= $media_id ?>','<?= $video_id ?>')">
+                            <div class="tm-play-icon"><i class="fa-solid fa-play"></i></div>
                         </div>
+                        <div class="tm-video-badge"><i class="fa-solid fa-video"></i> Video</div>
+                        <?php else: ?>
+                        <img class="tm-thumb" src="<?= htmlspecialchars($testimonio_media_url($t['media_url'] ?? null)) ?>"
+                            alt="<?= htmlspecialchars($t['nombre']) ?>" loading="lazy" />
+                        <?php endif; ?>
+                    </div>
+                    <div class="tm2-body">
+                        <blockquote class="tm2-quote"><?= nl2br(htmlspecialchars($t['texto'])) ?></blockquote>
+                        <?php if (!empty($t['resultado'])): ?>
+                        <p class="tm2-result"><?= htmlspecialchars($t['resultado']) ?></p>
+                        <?php endif; ?>
+                        <div class="tm2-name"><?= htmlspecialchars($t['nombre']) ?></div>
+                        <?php if (!empty($t['rol'])): ?>
+                        <div class="tm2-role"><?= htmlspecialchars($t['rol']) ?></div>
+                        <?php endif; ?>
                     </div>
                 </div>
-                <div class="testim-heading">
-                    <div class="section-label">Lo que dicen nuestros pacientes</div>
-                    <h2>TESTIMONIOS REALES</h2>
-                </div>
+                <?php endforeach; ?>
             </div>
+            <div class="tm2-progress" aria-hidden="true"><span id="testimBar"></span></div>
         </div>
     </section>
     <!-- TURNOS CTA -->
@@ -878,7 +879,7 @@ try {
                     $nt_tiene_vid = !empty($nt['video_url']);
                     $nt_ts = strtotime((string)($nt['creado_en'] ?? '')) ?: time();
                     $nt_fecha = (int)date('j', $nt_ts) . ' ' . $meses_es[(int)date('n', $nt_ts) - 1] . ' ' . date('Y', $nt_ts);
-                    $nt_wa = 'https://wa.me/543794775341?text=' . rawurlencode('Consulta sobre ' . $nt['titulo']);
+                    $nt_wa = 'https://wa.me/5493794349278?text=' . rawurlencode('Consulta sobre ' . $nt['titulo']);
                 ?>
                     <!-- ── NOTICIA (desde la base de datos) ── -->
                     <div class="art-card">
@@ -950,7 +951,7 @@ try {
                             </ul>
                             <div class="art-foot">
                                 <span class="art-date"><i class="fa-regular fa-calendar"></i> 17 Feb 2025</span>
-                                <a href="https://wa.me/543794775341?text=Quiero+info+sobre+la+cámara+hiperbárica"
+                                <a href="https://wa.me/5493794349278?text=Quiero+info+sobre+la+cámara+hiperbárica"
                                     target="_blank" class="art-more">
                                     Consultar <i class="fa-solid fa-arrow-right"></i>
                                 </a>
@@ -975,7 +976,7 @@ try {
                             </p>
                             <div class="art-foot">
                                 <span class="art-date"><i class="fa-regular fa-calendar"></i> 20 Feb 2025</span>
-                                <a href="https://wa.me/543794775341?text=Consulta+sobre+cicatrización" target="_blank"
+                                <a href="https://wa.me/5493794349278?text=Consulta+sobre+cicatrización" target="_blank"
                                     class="art-more">
                                     Consultar <i class="fa-solid fa-arrow-right"></i>
                                 </a>
@@ -999,7 +1000,7 @@ try {
                             </p>
                             <div class="art-foot">
                                 <span class="art-date"><i class="fa-regular fa-calendar"></i> 22 Feb 2025</span>
-                                <a href="https://wa.me/543794775341?text=Consulta+sobre+quemaduras" target="_blank"
+                                <a href="https://wa.me/5493794349278?text=Consulta+sobre+quemaduras" target="_blank"
                                     class="art-more">
                                     Consultar <i class="fa-solid fa-arrow-right"></i>
                                 </a>
@@ -1035,7 +1036,7 @@ try {
                             </p>
                             <div class="art-foot">
                                 <span class="art-date"><i class="fa-regular fa-calendar"></i> 24 Feb 2025</span>
-                                <a href="https://wa.me/543794775341?text=Consulta+sobre+audífonos" target="_blank"
+                                <a href="https://wa.me/5493794349278?text=Consulta+sobre+audífonos" target="_blank"
                                     class="art-more">
                                     Consultar <i class="fa-solid fa-arrow-right"></i>
                                 </a>
@@ -1477,27 +1478,77 @@ try {
                 }
             });
         }
+    })();
+    /* Testimonios: carrusel con una tarjeta central y dos laterales difuminadas. */
+    (function() {
+        const track = document.getElementById('testimTrack');
+        if (!track) return;
+        const cards = Array.from(track.querySelectorAll('.tm2-card'));
+        const prev = document.getElementById('testimPrev');
+        const next = document.getElementById('testimNext');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let current = 0;
+        let timer;
+        let hoverTimer;
+        let hoveredCenter = false;
 
-        /* TESTIMONIOS */
-        const tOrbit = document.getElementById('testimOrbit');
-        if (tOrbit) {
-            circularCarousel({
-                orbit: tOrbit,
-                table: document.getElementById('testimTable'),
-                cards: tOrbit.querySelectorAll('.testim-card'),
-                prev: document.getElementById('testimPrev'),
-                next: document.getElementById('testimNext'),
-                rotVar: '--testim-rot',
-                centerClass: 'testim-center',
-                sideClass: 'testim-side',
-                reserve: () => {
-                    if (tOrbit.clientWidth >= 700) return 30;
-                    const h = document.querySelector('#testimonios .testim-heading');
-                    return h ? h.getBoundingClientRect().bottom - tOrbit.getBoundingClientRect().top +
-                        14 : 16;
-                }
+        if (!cards.length) return;
+
+        function setPosition(index, animate = true) {
+            current = (index + cards.length) % cards.length;
+            cards.forEach((card, i) => {
+                const distance = (i - current + cards.length) % cards.length;
+                card.classList.remove('tm2-center', 'tm2-side-left', 'tm2-side-right', 'tm2-hidden');
+                if (distance === 0) card.classList.add('tm2-center');
+                else if (distance === 1 || (cards.length === 2 && distance === cards.length - 1)) card.classList.add('tm2-side-right');
+                else if (distance === cards.length - 1) card.classList.add('tm2-side-left');
+                else card.classList.add('tm2-hidden');
             });
         }
+
+        function restart() {
+            clearInterval(timer);
+            if (!reduce && cards.length > 1 && !hoveredCenter) {
+                timer = setInterval(() => setPosition(current + 1), 5500);
+            }
+        }
+
+        track.addEventListener('pointerover', e => {
+            const center = e.target.closest('.tm2-card.tm2-center');
+            if (!center || !track.contains(center) || hoveredCenter) return;
+            hoveredCenter = true;
+            clearInterval(timer);
+            clearTimeout(hoverTimer);
+            hoverTimer = setTimeout(() => {
+                hoveredCenter = false;
+                setPosition(current + 1);
+                restart();
+            }, 8000);
+        });
+
+        track.addEventListener('pointerout', e => {
+            const center = e.target.closest('.tm2-card.tm2-center');
+            if (!center || center.contains(e.relatedTarget)) return;
+            clearTimeout(hoverTimer);
+            hoveredCenter = false;
+            restart();
+        });
+
+        prev?.addEventListener('click', () => { setPosition(current - 1); restart(); });
+        next?.addEventListener('click', () => { setPosition(current + 1); restart(); });
+
+        track.addEventListener('play', e => {
+            track.querySelectorAll('video').forEach(video => {
+                if (video !== e.target) video.pause();
+            });
+            clearInterval(timer);
+        }, true);
+        track.addEventListener('pause', restart, true);
+        track.addEventListener('ended', restart, true);
+
+        addEventListener('resize', () => setPosition(current, false));
+        setPosition(0, false);
+        restart();
     })();
     </script>
 </body>

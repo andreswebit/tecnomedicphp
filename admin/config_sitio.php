@@ -162,7 +162,7 @@ if ($site_logo_path) {
 $contact_telefono = @config_get('contact_telefono') ?: '(3794) 34-9278';
 $contact_direccion = @config_get('contact_direccion') ?: 'C. Pellegrini 799, Corrientes';
 $contact_horarios = @config_get('contact_horarios') ?: 'Lun–Vie 8:00–18:00 · Sáb 9:00–13:00';
-$contact_whatsapp_number = @config_get('contact_whatsapp_number') ?: '5493794775341';
+$contact_whatsapp_number = @config_get('contact_whatsapp_number') ?: '5493794349278';
 
 $social_instagram_url = @config_get('social_instagram_url') ?: 'https://www.instagram.com/tecnomedicsalud_/';
 $social_facebook_url = @config_get('social_facebook_url') ?: 'https://www.facebook.com/';
@@ -331,7 +331,7 @@ require __DIR__ . '/../includes/portal_header.php';
                             name="contact_whatsapp_number"
                             value="<?= htmlspecialchars($contact_whatsapp_number) ?>"
                             style="padding:12px 15px;border:1.5px solid var(--g100);border-radius:10px;font-family:'Montserrat',sans-serif;font-size:14px;color:var(--g800);background:var(--g50);outline:none;">
-                        <p style="color:#64748b;font-size:12px;margin:6px 0 0;">Ej: 5493794775341 (sin https://wa.me/)</p>
+                        <p style="color:#64748b;font-size:12px;margin:6px 0 0;">Ej: 5493794349278 (sin https://wa.me/)</p>
                     </div>
                 </div>
 
