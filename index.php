@@ -821,7 +821,8 @@ try {
                 </div>
             </div>
             <div style="text-align:center;margin-top:44px;position:relative;z-index:1;">
-                <a href="<?= htmlspecialchars($social_instagram_url) ?>" target="_blank" class="btn btn-dark" style="display:inline-flex; background: linear-gradient(45deg,#f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);color:var(--cream);border-radius:12px;padding:14px 32px;font-size:15px;">
+                <a href="<?= htmlspecialchars($social_instagram_url) ?>" target="_blank" class="btn btn-dark"
+                    style="display:inline-flex; background: linear-gradient(45deg,#f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);color:var(--cream);border-radius:12px;padding:14px 32px;font-size:15px;">
                     <i class="fa-brands fa-instagram"></i> Seguinos en Instagram
                 </a>
             </div>
@@ -889,9 +890,16 @@ try {
                     <?php if (!empty($noticias_home)): ?>
                     <?php foreach ($noticias_home as $nt): ?>
                     <?php
-                    $nt_payload  = novedad_payload_decode((string)($nt['contenido'] ?? ''));
+                    $nt_payload  = novedad_payload_decode((string)$nt['contenido'] ?? '');
                     $nt_extracto = novedad_extracto($nt_payload);
-                    $nt_tiene_img = !empty($nt['imagen']) && is_file(__DIR__ . '/' . $nt['imagen']);
+                    // temporal si no carga descomentar 
+                    // $nt_img_raw  = (string)($nt['imagen'] ?? '');
+                    // $nt_img_clean = ltrim(str_replace('\\', '/', $nt_img_raw), '/');
+                    // $nt_disk_path = __DIR__ . '/' . $nt_img_clean;
+                    // $nt_is_file   = ($nt_img_clean !== '' && is_file($nt_disk_path)) ? 'SI' : 'NO';
+                    // echo "<!-- DEBUG NOTICIA id=" . ($nt['id'] ?? '') . " | raw=" . htmlspecialchars($nt_img_raw) . " | clean=" . htmlspecialchars($nt_img_clean) . " | disk=" . htmlspecialchars($nt_disk_path) . " | is_file=" . $nt_is_file . " -->\n"; 
+
+                    $nt_tiene_img = !empty($nt['imagen']) && is_file(__DIR__ . '/' . ltrim((string) $nt['imagen'], '/'));
                     $nt_tiene_vid = !empty($nt['video_url']);
                     $nt_ts = strtotime((string)($nt['creado_en'] ?? '')) ?: time();
                     $nt_fecha = (int)date('j', $nt_ts) . ' ' . $meses_es[(int)date('n', $nt_ts) - 1] . ' ' . date('Y', $nt_ts);
@@ -1360,9 +1368,9 @@ try {
                 const P = vw >= 1700 ? CFG.large : (vw >= 700 ? CFG.medium : CFG.small);
 
                 const availH = Math.max(200, ah - o.reserve());
-                const ch = o.horizontal
-                    ? Math.min(availH * 0.55, (aw * 0.28) * 16 / 9)
-                    : Math.min(availH * P.SIZE, (aw * P.MAXW) * 16 / 9);
+                const ch = o.horizontal ?
+                    Math.min(availH * 0.72, (aw * 0.34) * 16 / 9) :
+                    Math.min(availH * P.SIZE, (aw * P.MAXW) * 16 / 9);
                 const cw = ch * 9 / 16;
 
                 // El modo horizontal distribuye las tarjetas en una fila, no en un arco vertical.
@@ -1392,7 +1400,8 @@ try {
                         const depth = Math.max(-90, 70 - ad * 55);
 
                         c.style.width = cw + 'px';
-                        c.style.transform = `translate(${x}px,${cy}px) translate(-50%,-50%) rotateY(${angleY}deg) translateZ(${depth}px) scale(${s})`;
+                        c.style.transform =
+                            `translate(${x}px,${cy}px) translate(-50%,-50%) rotateY(${angleY}deg) translateZ(${depth}px) scale(${s})`;
                         c.style.opacity = shown ? (center ? 1 : 0.45) : 0;
                         c.style.zIndex = center ? 30 : 20 - Math.round(ad);
                         c.style.pointerEvents = center ? 'auto' : 'none';
