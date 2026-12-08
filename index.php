@@ -181,27 +181,27 @@ if ($hero_video_local_ok) {
         </div>
     </section>
 
-<!-- STRIP -->
-<section class="strip-section" >
-    
-    <div class="strip" aria-hidden="true">
-        <div class="strip-inner">
-            <span>Oxigenoterapia Hiperbárica</span><i class="fa-solid fa-diamond"></i>
-            <span>Tratamiento Pie Diabético</span><i class="fa-solid fa-diamond"></i>
-            <span>Nutrición Deportiva</span><i class="fa-solid fa-diamond"></i>
-            <span>Cuidado de Heridas</span><i class="fa-solid fa-diamond"></i>
-            <span>Audífonos Digitales</span><i class="fa-solid fa-diamond"></i>
-            <span>Sillas de Ruedas</span><i class="fa-solid fa-diamond"></i>
-            <span>Revitalair 430</span><i class="fa-solid fa-diamond"></i>
-            <span>Oxigenoterapia Hiperbárica</span><i class="fa-solid fa-diamond"></i>
-            <span>Tratamiento Pie Diabético</span><i class="fa-solid fa-diamond"></i>
-            <span>Nutrición Deportiva</span><i class="fa-solid fa-diamond"></i>
-            <span>Cuidado de Heridas</span><i class="fa-solid fa-diamond"></i>
-            <span>Audífonos Digitales</span><i class="fa-solid fa-diamond"></i>
-            <span>Revitalair 430</span><i class="fa-solid fa-diamond"></i>
+    <!-- STRIP -->
+    <section class="strip-section">
+
+        <div class="strip" aria-hidden="true">
+            <div class="strip-inner">
+                <span>Oxigenoterapia Hiperbárica</span><i class="fa-solid fa-diamond"></i>
+                <span>Tratamiento Pie Diabético</span><i class="fa-solid fa-diamond"></i>
+                <span>Nutrición Deportiva</span><i class="fa-solid fa-diamond"></i>
+                <span>Cuidado de Heridas</span><i class="fa-solid fa-diamond"></i>
+                <span>Audífonos Digitales</span><i class="fa-solid fa-diamond"></i>
+                <span>Sillas de Ruedas</span><i class="fa-solid fa-diamond"></i>
+                <span>Revitalair 430</span><i class="fa-solid fa-diamond"></i>
+                <span>Oxigenoterapia Hiperbárica</span><i class="fa-solid fa-diamond"></i>
+                <span>Tratamiento Pie Diabético</span><i class="fa-solid fa-diamond"></i>
+                <span>Nutrición Deportiva</span><i class="fa-solid fa-diamond"></i>
+                <span>Cuidado de Heridas</span><i class="fa-solid fa-diamond"></i>
+                <span>Audífonos Digitales</span><i class="fa-solid fa-diamond"></i>
+                <span>Revitalair 430</span><i class="fa-solid fa-diamond"></i>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
     <?php
 require_once __DIR__ . '/includes/db_novedades.php';
@@ -463,7 +463,8 @@ try {
             <div class="areas-grid">
                 <!-- AUDIOLOGÍA -->
                 <a class="area-card area-card--teal" href="<?= $base ?>/areas/audiologia.php">
-                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
+                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png"
+                            alt="" loading="lazy"></div>
                     <div class="ac-box">
                         <div class="ac-title"><i class="fa-solid fa-headphones" aria-hidden="true"></i> Audiología</div>
                         <p class="ac-desc">Diagnóstico, tratamiento y rehabilitación de la salud auditiva.</p>
@@ -475,9 +476,11 @@ try {
                 </a>
                 <!-- MEDICINA HIPERBÁRICA -->
                 <a class="area-card area-card--navy" href="<?= $base ?>/areas/medicina-hiperbarica.php">
-                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
+                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png"
+                            alt="" loading="lazy"></div>
                     <div class="ac-box1">
-                        <div class="ac-title"><i class="fa-solid fa-lungs" aria-hidden="true"></i> Medicina Hiperbárica</div>
+                        <div class="ac-title"><i class="fa-solid fa-lungs" aria-hidden="true"></i> Medicina Hiperbárica
+                        </div>
                         <p class="ac-desc">Oxigenoterapia hiperbárica con protocolos supervisados por profesionales.</p>
                     </div>
                     <div class="ac-objs" aria-hidden="true">
@@ -487,7 +490,8 @@ try {
                 </a>
                 <!-- NUTRICIÓN -->
                 <a class="area-card area-card--lima" href="<?= $base ?>/areas/nutricion.php">
-                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
+                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png"
+                            alt="" loading="lazy"></div>
                     <div class="ac-box2">
                         <div class="ac-title"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i> Nutrición</div>
                         <p class="ac-desc">Nutrición clínica, funcional y deportiva con evaluación profesional.</p>
@@ -499,10 +503,13 @@ try {
                 </a>
                 <!-- ORTOPEDIA Y REHABILITACIÓN -->
                 <a class="area-card area-card--navy" href="<?= $base ?>/areas/ortopedia-rehabilitacion.php">
-                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
+                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png"
+                            alt="" loading="lazy"></div>
                     <div class="ac-box1">
-                        <div class="ac-title"><i class="fa-solid fa-wheelchair" aria-hidden="true"></i> Ortopedia y Rehabilitación</div>
-                        <p class="ac-desc">Movilidad, recuperación funcional y soluciones adaptadas a cada necesidad.</p>
+                        <div class="ac-title"><i class="fa-solid fa-wheelchair" aria-hidden="true"></i> Ortopedia y
+                            Rehabilitación</div>
+                        <p class="ac-desc">Movilidad, recuperación funcional y soluciones adaptadas a cada necesidad.
+                        </p>
                     </div>
                     <div class="ac-objs" aria-hidden="true">
                         <img src="<?= $base ?>/static/img/areas/silla.png" alt="" loading="lazy">
@@ -511,10 +518,13 @@ try {
                 </a>
                 <!-- EQUIPAMIENTO MÉDICO Y QUIRÚRGICO -->
                 <a class="area-card area-card--lima" href="<?= $base ?>/areas/equipamiento-medico.php">
-                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
+                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png"
+                            alt="" loading="lazy"></div>
                     <div class="ac-box2">
-                        <div class="ac-title"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i> Equipamiento Médico y Quirúrgico</div>
-                        <p class="ac-desc">Equipamiento médico, quirúrgico y respiratorio para uso profesional y domiciliario.</p>
+                        <div class="ac-title"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i> Equipamiento
+                            Médico y Quirúrgico</div>
+                        <p class="ac-desc">Equipamiento médico, quirúrgico y respiratorio para uso profesional y
+                            domiciliario.</p>
                     </div>
                     <div class="ac-objs" aria-hidden="true">
                         <img src="<?= $base ?>/static/img/areas/insumos.png" alt="" loading="lazy">
@@ -523,21 +533,23 @@ try {
                 </a>
                 <!-- ALQUILER DE EQUIPAMIENTO -->
                 <a class="area-card area-card--teal" href="<?= $base ?>/areas/alquiler-equipamiento.php">
-                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png" alt="" loading="lazy"></div>
+                    <div class="ac-mark" aria-hidden="true"><img src="<?= $base ?>/static/img/areas/fondoareagris.png"
+                            alt="" loading="lazy"></div>
                     <div class="ac-box">
-                        <div class="ac-title"><i class="fa-solid fa-truck-medical" aria-hidden="true"></i> Alquiler de Equipamiento</div>
+                        <div class="ac-title"><i class="fa-solid fa-truck-medical" aria-hidden="true"></i> Alquiler de
+                            Equipamiento</div>
                         <p class="ac-desc">Alquiler de equipamiento médico y tanques de oxígeno.</p>
                     </div>
                     <div class="ac-objs" aria-hidden="true">
                         <img src="<?= $base ?>/static/img/areas/oxigeno.png" alt="" loading="lazy">
-                        </div>
+                    </div>
                     <div class="ac-objs" aria-hidden="true">
                         <img src="<?= $base ?>/static/img/areas/camilla.png" alt="" loading="lazy">
                     </div>
                     <span class="ac-cta">Conocer más <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                 </a>
             </div>
-            </div>
+        </div>
     </section>
 
     <!-- CONVENIOS Y BENEFICIOS -->
@@ -548,8 +560,10 @@ try {
                 style="font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,50px);color:var(--teal-dk);line-height:1.02;">
                 TRABAJAMOS CON<br>TU OBRA SOCIAL</h2>
             <p style="text-align:justify;color:#64748b;max-width:600px;margin:16px auto 0;font-size:20px;">
-                        -> Tenemos convenio con las principales obras sociales y prepagas de la región para que accedas a nuestros
-                servicios con mayor cobertura. Además contamos con descuentos especiales para pacientes particulares y deportistas.
+                -> Tenemos convenio con las principales obras sociales y prepagas de la región para que accedas a
+                nuestros
+                servicios con mayor cobertura. Además contamos con descuentos especiales para pacientes particulares y
+                deportistas.
             </p>
             <div class="convenios-grid">
                 <?php foreach (['PAMI','IOSCOR','OSDE','ISSUNNE','Galeno','Medifé','OSECAC','OSPAT','OSSACRA'] as $convenio): ?>
@@ -591,9 +605,9 @@ try {
             </div>
 
 
-            <p style="text-align:center;color:#94a3b8;font-size:18px;margin-top:20px;">
+            <p style="text-align:center;color:var(--cream);font-size:18px;margin-top:20px;">
                 ¿No ves tu obra social? <a href="<?= htmlspecialchars($wa_url) ?>" target="_blank"
-                    style="color:var(--teal);font-weight:600;">Consultanos por WhatsApp</a>, la mayoría cuenta con
+                    style="color:var(--teal-dk);font-weight:600;">Consultanos por WhatsApp</a>, la mayoría cuenta con
                 reintegro.
             </p>
         </div>
@@ -680,17 +694,20 @@ try {
                 <div class="tm2-card">
                     <div class="testim-media" id="<?= $media_id ?>">
                         <?php if ($tipo === 'video'): ?>
-                        <img class="tm-thumb" src="<?= htmlspecialchars($testimonio_media_url($t['video_thumb'] ?? null)) ?>"
+                        <img class="tm-thumb"
+                            src="<?= htmlspecialchars($testimonio_media_url($t['video_thumb'] ?? null)) ?>"
                             alt="<?= htmlspecialchars($t['nombre']) ?>" loading="lazy" />
                         <video class="tm-video" id="<?= $video_id ?>" controls playsinline preload="metadata">
-                            <source src="<?= htmlspecialchars($testimonio_media_url($t['media_url'] ?? null)) ?>" type="video/mp4" />
+                            <source src="<?= htmlspecialchars($testimonio_media_url($t['media_url'] ?? null)) ?>"
+                                type="video/mp4" />
                         </video>
                         <div class="tm-play-btn" onclick="playTestimVideo('<?= $media_id ?>','<?= $video_id ?>')">
                             <div class="tm-play-icon"><i class="fa-solid fa-play"></i></div>
                         </div>
                         <div class="tm-video-badge"><i class="fa-solid fa-video"></i> Video</div>
                         <?php else: ?>
-                        <img class="tm-thumb" src="<?= htmlspecialchars($testimonio_media_url($t['media_url'] ?? null)) ?>"
+                        <img class="tm-thumb"
+                            src="<?= htmlspecialchars($testimonio_media_url($t['media_url'] ?? null)) ?>"
                             alt="<?= htmlspecialchars($t['nombre']) ?>" loading="lazy" />
                         <?php endif; ?>
                     </div>
@@ -804,8 +821,7 @@ try {
                 </div>
             </div>
             <div style="text-align:center;margin-top:44px;position:relative;z-index:1;">
-                <a href="<?= htmlspecialchars($social_instagram_url) ?>" target="_blank" class="btn btn-dark"
-                    style="display:inline-flex;background:#fff;color:var(--navy);border-radius:12px;padding:14px 32px;font-size:15px;">
+                <a href="<?= htmlspecialchars($social_instagram_url) ?>" target="_blank" class="btn btn-dark" style="display:inline-flex; background: linear-gradient(45deg,#f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);color:var(--cream);border-radius:12px;padding:14px 32px;font-size:15px;">
                     <i class="fa-brands fa-instagram"></i> Seguinos en Instagram
                 </a>
             </div>
@@ -815,7 +831,7 @@ try {
     <!-- TIENDA VIRTUAL (vidriera de destacados) -->
 
     <section id="tienda-virtual">
-        <div class="container" style="margin-top: 40px;">
+        <div class="container" style="margin-top: 0px;">
             <div class="section-label">Tienda Virtual</div>
             <h2
                 style="font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,44px);color:var(--navy);line-height:1.02;">
@@ -1344,8 +1360,52 @@ try {
                 const P = vw >= 1700 ? CFG.large : (vw >= 700 ? CFG.medium : CFG.small);
 
                 const availH = Math.max(200, ah - o.reserve());
-                const ch = Math.min(availH * P.SIZE, (aw * P.MAXW) * 16 / 9);
+                const ch = o.horizontal
+                    ? Math.min(availH * 0.55, (aw * 0.28) * 16 / 9)
+                    : Math.min(availH * P.SIZE, (aw * P.MAXW) * 16 / 9);
                 const cw = ch * 9 / 16;
+
+                // El modo horizontal distribuye las tarjetas en una fila, no en un arco vertical.
+                if (o.horizontal) {
+                    const cx = aw / 2;
+                    const cy = Math.min(ah - ch / 2 - 18, Math.max(ch / 2 + 48, ah * 0.56));
+                    const gap = Math.max(20, Math.min(34, aw * 0.018));
+                    const stepX = cw + gap;
+                    const visible = Math.max(1, Math.floor((aw - cw) / stepX / 2));
+
+                    o.table.style.left = cx + 'px';
+                    o.table.style.top = cy + 'px';
+                    o.table.style.width = Math.min(aw * 0.92, 1100) + 'px';
+                    o.table.style.height = Math.min(ah * 0.28, 210) + 'px';
+                    o.table.style.setProperty(o.rotVar, '0deg');
+
+                    cards.forEach((c, i) => {
+                        let d = (i - cur) % N;
+                        if (d > N / 2) d -= N;
+                        if (d < -N / 2) d += N;
+                        const ad = Math.abs(d);
+                        const center = ad < 0.45;
+                        const x = cx + d * stepX;
+                        const s = center ? 1 : 0.88;
+                        const shown = ad <= visible + 0.5;
+                        const angleY = d * -18;
+                        const depth = Math.max(-90, 70 - ad * 55);
+
+                        c.style.width = cw + 'px';
+                        c.style.transform = `translate(${x}px,${cy}px) translate(-50%,-50%) rotateY(${angleY}deg) translateZ(${depth}px) scale(${s})`;
+                        c.style.opacity = shown ? (center ? 1 : 0.45) : 0;
+                        c.style.zIndex = center ? 30 : 20 - Math.round(ad);
+                        c.style.pointerEvents = center ? 'auto' : 'none';
+                        c.classList.toggle(o.centerClass, center);
+                        c.classList.toggle(o.sideClass, !center && shown);
+
+                        if (ad > 0.6) c.querySelectorAll('video').forEach(v => {
+                            if (!v.paused) v.pause();
+                        });
+                    });
+                    if (controls) controls.style.setProperty('--arrow-y', (cy - ch / 2) + 'px');
+                    return;
+                }
 
                 // La mesa se calcula para que la tarjeta central entre justo bajo el título
                 const r = Math.max(140, (availH - ch / 2) / (Math.max(P.RHO, 1) + P.K));
@@ -1469,6 +1529,7 @@ try {
                 rotVar: '--rot',
                 centerClass: 'center',
                 sideClass: 'side',
+                horizontal: true,
                 // En celular se reserva el alto del título; en pantallas grandes el título queda en la esquina
                 reserve: () => {
                     if (artOrbit.clientWidth >= 700) return 30;
@@ -1500,7 +1561,8 @@ try {
                 const distance = (i - current + cards.length) % cards.length;
                 card.classList.remove('tm2-center', 'tm2-side-left', 'tm2-side-right', 'tm2-hidden');
                 if (distance === 0) card.classList.add('tm2-center');
-                else if (distance === 1 || (cards.length === 2 && distance === cards.length - 1)) card.classList.add('tm2-side-right');
+                else if (distance === 1 || (cards.length === 2 && distance === cards.length - 1)) card
+                    .classList.add('tm2-side-right');
                 else if (distance === cards.length - 1) card.classList.add('tm2-side-left');
                 else card.classList.add('tm2-hidden');
             });
@@ -1534,8 +1596,14 @@ try {
             restart();
         });
 
-        prev?.addEventListener('click', () => { setPosition(current - 1); restart(); });
-        next?.addEventListener('click', () => { setPosition(current + 1); restart(); });
+        prev?.addEventListener('click', () => {
+            setPosition(current - 1);
+            restart();
+        });
+        next?.addEventListener('click', () => {
+            setPosition(current + 1);
+            restart();
+        });
 
         track.addEventListener('play', e => {
             track.querySelectorAll('video').forEach(video => {
