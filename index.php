@@ -1373,19 +1373,36 @@ try {
                     Math.min(availH * P.SIZE, (aw * P.MAXW) * 16 / 9);
                 const cw = ch * 9 / 16;
 
-                // El modo horizontal distribuye las tarjetas en una fila, no en un arco vertical.
+                // Modo horizontal: fila de tarjetas con alto natural (imagen y texto completos).
+                // La sección crece según la tarjeta más alta y la mesa queda debajo, detrás.
                 if (o.horizontal) {
                     const cx = aw / 2;
-                    const cy = Math.min(ah - ch / 2 - 18, Math.max(ch / 2 + 48, ah * 0.56));
+                    // Notebook (14"): imagen a la izquierda y texto a la derecha para que entre en pantalla
+                    const wide = aw >= 1025 && innerHeight <= 900;
+                    const mediaW = Math.round(Math.max(360, Math.min(600, innerHeight - 190)) * 9 / 16);
+                    o.orbit.classList.toggle('is-wide', wide);
+                    o.orbit.style.setProperty('--media-w', mediaW + 'px');
+                    const w = wide ? mediaW + 340 :
+                        aw < 700 ? Math.min(aw * 0.8, 340) : Math.min(380, Math.max(300, aw * 0.24));
                     const gap = Math.max(20, Math.min(34, aw * 0.018));
-                    const stepX = cw + gap;
-                    const visible = Math.max(1, Math.floor((aw - cw) / stepX / 2));
+                    const stepX = wide ? w * 0.78 : w + gap;
+                    const visible = Math.max(1, Math.floor((aw - w) / stepX / 2));
 
+                    cards.forEach(c => c.style.width = w + 'px');
+                    const maxH = Math.max(...cards.map(c => c.offsetHeight));
+                    const header = o.orbit.parentElement.querySelector('.art-header');
+                    const top = (header ? header.offsetTop + header.offsetHeight : 0) + 32;
+
+                    // Mesa: círculo inclinado 10° respecto a la horizontal (ver home.css)
+                    const tw = Math.min(aw * 0.96, 1500);
+                    const tableH = tw * Math.sin(10 * Math.PI / 180); // alto visible de la elipse
+                    const bottom = top + maxH;
+
+                    o.orbit.style.height = (bottom + tableH * 0.75 + 40) + 'px';
                     o.table.style.left = cx + 'px';
-                    o.table.style.top = cy + 'px';
-                    o.table.style.width = Math.min(aw * 0.92, 1100) + 'px';
-                    o.table.style.height = Math.min(ah * 0.28, 210) + 'px';
-                    o.table.style.setProperty(o.rotVar, '0deg');
+                    o.table.style.top = (bottom + tableH * 0.2) + 'px';
+                    o.table.style.width = o.table.style.height = tw + 'px';
+                    o.table.style.setProperty(o.rotVar, (-cur * 360 / N) + 'deg');
 
                     cards.forEach((c, i) => {
                         let d = (i - cur) % N;
@@ -1397,11 +1414,11 @@ try {
                         const s = center ? 1 : 0.88;
                         const shown = ad <= visible + 0.5;
                         const angleY = d * -18;
-                        const depth = Math.max(-90, 70 - ad * 55);
+                        const depth = Math.max(-90, -ad * 55);
+                        const y = top + c.offsetHeight / 2;
 
-                        c.style.width = cw + 'px';
                         c.style.transform =
-                            `translate(${x}px,${cy}px) translate(-50%,-50%) rotateY(${angleY}deg) translateZ(${depth}px) scale(${s})`;
+                            `translate(${x}px,${y}px) translate(-50%,-50%) rotateY(${angleY}deg) translateZ(${depth}px) scale(${s})`;
                         c.style.opacity = shown ? (center ? 1 : 0.45) : 0;
                         c.style.zIndex = center ? 30 : 20 - Math.round(ad);
                         c.style.pointerEvents = center ? 'auto' : 'none';
@@ -1412,7 +1429,7 @@ try {
                             if (!v.paused) v.pause();
                         });
                     });
-                    if (controls) controls.style.setProperty('--arrow-y', (cy - ch / 2) + 'px');
+                    if (controls) controls.style.setProperty('--arrow-y', (top + Math.min(maxH / 2, 320)) + 'px');
                     return;
                 }
 
@@ -1522,6 +1539,8 @@ try {
             if (o.next) o.next.addEventListener('click', () => go(1));
             addEventListener('resize', layout);
             addEventListener('load', layout);
+            // Recalcula el alto cuando cargan las imágenes y videos de las tarjetas
+            ['load', 'loadedmetadata'].forEach(ev => o.orbit.addEventListener(ev, layout, true));
             layout();
             schedule();
         }

@@ -3109,21 +3109,21 @@ body.home-v2 #tienda-virtual {
   position: absolute;
   left: 50%;
   top: 94%;
-  width: min(74.4vw, 900px);
+  width: min(74.4vw, 500px);
   height: min(74.4vw, 900px);
-  border-radius: 50%;
-  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  border-radius: 60%;
+  transform: translate(-50%, -50%) rotate(var(--rot, 10deg));
   background:
-    radial-gradient(circle at center, transparent 0 47%, rgba(13, 27, 42, 0.3) 47.5% 48%, transparent 48.5%),
-    linear-gradient(90deg, var(--cream, #f6f3ec) 0 25%, var(--ink, #0d1b2a) 25% 50%, #050505 50% 75%, var(--cream-dark, #d9d3c5) 75% 100%);
+    radial-gradient(circle at center, transparent 0 17%, rgba(229, 234, 240, 0.3) 27.5% 48%, transparent 48.5%),
+    linear-gradient(80deg, var(--g300, #f6f3ec) 0 25%, var(--teal-dark, #f2f3f5) 25% 50%, #050505 50% 75%, var(--cream-dark, #f7c34c) 75% 100%);
   box-shadow:
     0 22px 60px rgba(13, 27, 42, 0.22),
     inset 0 0 0 14px rgba(255, 255, 255, 0.22);
-  filter: blur(1px);
-  opacity: 0.86;
+  filter: blur(115px);
+  opacity: 0.56;
   z-index: 1;
   will-change: transform;
-  transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: transform 0.8s cubic-bezier(0.42, 0.61, 0.36, 1);
 }
 
 /* Las tarjetas forman un arco: la del centro es protagonista y las laterales quedan desenfocadas. */
@@ -3703,10 +3703,10 @@ body.home-v2 #tienda-virtual {
 
   .tn-grid {
     display: flex;
-    gap: 14px;
+    gap: 55px;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 4px 16px 14px;
+    padding: 4px 46px 14px;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
@@ -4978,5 +4978,237 @@ body.home-v2
   body.home-v2 .strip-convenios,
   body.home-v2 .hero-orb {
     animation: none;
+  }
+}
+
+/* ===== Noticias: imagen y texto completos, mesa inclinada detrás ===== */
+#articulos.art-scroll,
+#articulos .art-sticky {
+  height: auto;
+  min-height: 100vh;
+}
+#articulos .art-sticky {
+  position: relative;
+}
+#articulos .art-sticky::after {
+  display: none;
+}
+#articulos .art-sticky .container {
+  height: auto;
+}
+#articulos .art-orbit {
+  position: relative;
+  min-height: 100vh;
+}
+#articulos .art-orbit .art-card {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  aspect-ratio: auto;
+}
+#articulos .art-orbit .art-card .art-img,
+#articulos .art-orbit .art-card .testim-media {
+  position: relative;
+  inset: auto;
+  height: auto;
+  aspect-ratio: auto;
+}
+#articulos .art-orbit .art-card .art-img > img,
+#articulos .art-orbit .art-card .art-img > video,
+#articulos .art-orbit .art-card .testim-media .tm-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+#articulos .art-orbit .art-card .art-body {
+  position: static;
+  flex: 1;
+  max-height: none;
+  overflow: visible;
+  background: var(--g600);
+}
+#articulos .art-orbit .art-card .art-excerpt {
+  display: block;
+  line-clamp: unset;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+/* Mesa a 10° de la horizontal. 80deg = 90deg - 10deg */
+#articulos .art-table {
+  transform: translate(-50%, -50%) rotateX(80deg) rotate(var(--rot, 0deg));
+  filter: none;
+  opacity: 0.9;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* ===== Vistas: notebook 14" y celulares (iPhone 13, Samsung A55) ===== */
+
+/* Testimonios: el texto se ve completo y la imagen ocupa el resto */
+body.home-v2 .tm2-card {
+  display: flex;
+  flex-direction: column;
+}
+body.home-v2 .tm2-card .testim-media {
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0 !important;
+  aspect-ratio: auto;
+}
+body.home-v2 .tm2-body {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+/* La tarjeta central queda centrada: sin ajuste automático de scroll */
+body.home-v2 .tm2-track {
+  scroll-snap-type: none;
+}
+
+/* --- Notebook: ancho desde 1025px y alto hasta 900px --- */
+@media (min-width: 1025px) and (max-height: 900px) {
+  body.home-v2 .hero-title {
+    font-size: clamp(40px, 8.4vh, 72px);
+    margin-bottom: 14px;
+  }
+  body.home-v2 .hero-desc {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+
+  body.home-v2 .ncar-slide {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  body.home-v2 .ncar-visual {
+    width: min(100%, calc((100vh - 160px) * 9 / 16));
+  }
+
+  /* Cada fila de áreas entra en una pantalla */
+  body.home-v2 .areas-grid {
+    width: 100%;
+    max-width: max(780px, calc((100vh - 130px) * 1.69 + 48px));
+    margin-inline: auto;
+  }
+
+  body.home-v2 .tm2-track {
+    height: calc(100vh - 80px);
+    min-height: 500px;
+  }
+  body.home-v2 .tm2-card {
+    width: 330px;
+    height: calc(100vh - 120px);
+    min-height: 470px;
+    max-height: 640px;
+  }
+  body.home-v2 .tm2-card.tm2-center,
+  body.home-v2 .tm2-card.tm2-center:hover {
+    transform: translate(-50%, -50%);
+  }
+
+  body.home-v2 #tienda-virtual .tn-grid {
+    grid-template-columns: repeat(4, minmax(200px, 1fr));
+  }
+
+  #articulos .art-orbit.is-wide .art-card {
+    flex-direction: row;
+  }
+  #articulos .art-orbit.is-wide .art-card .art-img,
+  #articulos .art-orbit.is-wide .art-card .testim-media {
+    flex: 0 0 var(--media-w);
+    width: var(--media-w);
+    align-self: center;
+  }
+  #articulos .art-orbit.is-wide .art-card .art-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px;
+  }
+}
+
+/* --- Celulares --- */
+@media (max-width: 700px) {
+  body.home-v2 .stats-band-inner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  body.home-v2 .stats-band-inner > div + div {
+    border-top: 0;
+    padding-top: 0;
+    padding-left: 10px;
+    border-left: 1px solid var(--line);
+  }
+  body.home-v2 .stats-band .stat-num {
+    font-size: clamp(18px, 5.4vw, 24px);
+  }
+  body.home-v2 .stats-band .stat-lbl {
+    font-size: 11px;
+  }
+
+  body.home-v2 #convenios p {
+    text-align: left !important;
+  }
+
+  body.home-v2 .tm2-track {
+    height: 560px;
+  }
+  body.home-v2 .tm2-card {
+    height: 520px;
+  }
+  body.home-v2 .tm2-card.tm2-center,
+  body.home-v2 .tm2-card.tm2-center:hover {
+    transform: translate(-50%, -50%);
+  }
+
+  /* Equipo médico: deslizar de costado en vez de apilar y centrar tarjetas */
+  body.home-v2 #equipo .doctors-grid {
+    box-sizing: border-box;
+    display: flex !important;
+    justify-content: flex-start;
+    gap: 76px !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 9%;
+    padding: 60px 9% 12px;
+    
+    
+  }
+  body.home-v2 #equipo .doctors-grid-wrap {
+    padding-top: 0;
+    overflow: hidden;
+  }
+  body.home-v2 #equipo .doctor-card {
+    box-sizing: content-box;
+    flex: 0 0 82%;
+    max-width: 82%;
+    scroll-snap-align: center;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  body.home-v2 .stats-band-inner {
+    grid-template-columns: 1fr 1fr 1.35fr;
+  }
+  body.home-v2 .stats-band .stat-num {
+    font-size: clamp(16px, 4.6vw, 22px);
+  }
+}
+
+/* Celulares con pantalla baja: los dos botones del inicio entran */
+@media (max-width: 700px) and (max-height: 750px) {
+  body.home-v2 .hero-title {
+    font-size: 38px;
+    margin-bottom: 12px;
+  }
+  body.home-v2 .hero-desc {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  body.home-v2 .hero-btns {
+    gap: 10px;
   }
 }
