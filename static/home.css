@@ -3114,16 +3114,16 @@ body.home-v2 #tienda-virtual {
   border-radius: 60%;
   transform: translate(-50%, -50%) rotate(var(--rot, 10deg));
   background:
-    radial-gradient(circle at center, transparent 0 17%, rgba(229, 234, 240, 0.3) 27.5% 48%, transparent 48.5%),
-    linear-gradient(80deg, var(--g300, #f6f3ec) 0 25%, var(--teal-dark, #f2f3f5) 25% 50%, #050505 50% 75%, var(--cream-dark, #f7c34c) 75% 100%);
+    radial-gradient(circle at center, transparent 0 17%, rgba(229, 234, 240, 0.3) 27.5% 8%, transparent 10.5%),
+    linear-gradient(80deg, var(--g300, #f8af05) 0 25%, var(--teal-dark, #f2f3f5) 15% 30%, #867c7c34 50% 75%, var(--cream-dark, #f7c34c) 75% 100%);
   box-shadow:
     0 22px 60px rgba(13, 27, 42, 0.22),
     inset 0 0 0 14px rgba(255, 255, 255, 0.22);
-  filter: blur(115px);
-  opacity: 0.56;
+  filter: blur(15px);
+  opacity: 0.16;
   z-index: 1;
   will-change: transform;
-  transition: transform 0.8s cubic-bezier(0.42, 0.61, 0.36, 1);
+  transition: transform 0.8s cubic-bezier(0.12, 0.11, 0.16, 1);
 }
 
 /* Las tarjetas forman un arco: la del centro es protagonista y las laterales quedan desenfocadas. */
